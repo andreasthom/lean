@@ -1,0 +1,108 @@
+version: "v0.4"
+project:
+  name: "Bergman's amalgamation problem over the circle — a conditional formalization"
+  description: >-
+    This Lean formalization of Andreas Thom's arXiv:2609.27820v2 derives
+    Proposition A and Theorem B under an explicit analytic hypothesis.
+    Assume that in every positive rank, the frame kernels defined in the
+    statement admit finite Hermitian square decompositions on the graph
+    chart for all sufficiently large powers whenever they satisfy the
+    stated three estimates. Then the circle, SU(2) and SO(3) are compact
+    amalgamation bases. For two compact Lie groups with a specified copy
+    of the same base, faithful continuous representations into a common
+    finite-dimensional unitary group can be chosen to agree on that base.
+    The proof establishes the required estimates for the binomial products
+    and obtains genuine characters by cancellation of virtual representations.
+    The specialization of the Catlin–D'Angelo theorem remains an assumption.
+  authors: ["Andreas Thom"]
+  responsible_maintainers: ["Andreas Thom"]
+  license: Apache-2.0
+sources:
+  - title: "Bergman's amalgamation problem over the circle"
+    authors: ["Andreas Thom"]
+    id: "arXiv:2609.27820v2"
+    url: "https://arxiv.org/abs/2609.27820v2"
+    type: paper
+    location: "Proposition A, Theorem B and Sections 2–5"
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      The source proves unconditional results. Lean makes the remaining
+      analytic implication explicit and changes parts of the character
+      argument and the passage to general compact groups.
+  - title: "An isometric imbedding theorem for holomorphic bundles"
+    authors: ["D. W. Catlin", "J. P. D'Angelo"]
+    id: "https://doi.org/10.4310/MRL.1999.v6.n1.a4"
+    type: paper
+    location: "Theorem 1, p. 44, as used in Section 2 of arXiv:2609.27820v2"
+    relationship: background
+    note: >-
+      The analytic hypothesis includes the passage from the geometric
+      theorem to a specific family of frame kernels.
+related_formalizations:
+  - id: "https://github.com/vltanh/lean4-banach-probability/tree/99a20ee58aba461c66f253ea2a3f56765106b03d"
+    relationship: adapts
+    note: >-
+      Nine Apache-2.0 Lean files from BanachProbability provide the complex
+      Schatten estimates. The changes for Lean 4.37.1 are documented in README.md.
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["22C05", "22E46", "32L05"]
+status:
+  scope: >-
+    Conditional joint form of Proposition A and Theorem B for the three
+    specified groups. The separate Schur coefficient assertion is outside
+    the compared result. The only intentional placeholder is the declaration
+    of the target in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Bergman.conditional_amalgamation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: bergman-amalgamation/comparator.json
+      literature_dependencies:
+        - statement: >-
+            For each positive rank, diagonal positivity, strict Cauchy–Schwarz
+            on distinct planes and horizontal quadratic separation imply
+            eventual Hermitian squares on graphs for the given frame products.
+            This is an explicit hypothesis named Bergman.CatlinDAngelo.
+          source: "arXiv:2609.27820v2, Section 2, using Catlin and D'Angelo, Theorem 1"
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        An interactive coding agent used the paper, the Lean compiler,
+        Mathlib sources, BanachProbability and Lean axiom dependency checks.
+      prompting_notes: >-
+        Andreas Thom requested the certificate and directed the upgrade
+        and elimination of assumptions, prioritizing Schatten Hölder,
+        exterior powers and circle decomposition.
+  notes: >-
+    The agent drafted and revised the Lean statements and proofs, adapted
+    the Schatten library, tested the code and prepared the registry files.
+    The source paper itself discloses substantial AI assistance.
+fidelity:
+  divergences: >-
+    The geometric interpretation of the frame estimates and the analytic
+    sum-of-squares theorem are external. The proof uses virtual characters
+    and a product of point-separating representations. Polynomiality of
+    the resulting representation as an algebraic map is outside the proof.
+    The separate Schur coefficient statement also assumes a signed expansion.
+review:
+  status: unchecked
+  notes: >-
+    The solution was built locally and its axiom dependencies checked.
+    No independent human or expert review of the Lean translation is claimed.
+alignment:
+  namespace: Bergman
+  statements:
+    - source: "arXiv:2609.27820v2, Proposition A and Theorem B"
+      lean: Bergman.conditional_amalgamation
+      module: Solution
+      status: conditional
+      note: "The source conclusions follow from the explicit frame hypothesis in all positive ranks."

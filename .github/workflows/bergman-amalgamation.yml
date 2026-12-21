@@ -1,0 +1,24 @@
+name: Bergman Palomar preflight
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bergman-amalgamation/**'
+      - '.github/workflows/bergman-amalgamation.yml'
+      - 'LICENSE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: "3b141ab0924673aa660985e7c1b3ac51442e5663"
+      request_id: "preflight001"
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"bergman-amalgamation","comparator_config_path":"bergman-amalgamation/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
