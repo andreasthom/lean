@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'bergman-amalgamation/**'
+      - '2609.27820-bergman-amalgamation/**'
       - '.github/workflows/bergman-amalgamation.yml'
       - 'LICENSE'
   workflow_dispatch:
@@ -21,4 +21,4 @@ jobs:
       request_id: "preflight001"
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"bergman-amalgamation","comparator_config_path":"bergman-amalgamation/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"2609.27820-bergman-amalgamation","comparator_config_path":"2609.27820-bergman-amalgamation/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
