@@ -2,15 +2,15 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "PalindromicWidth.simple",
-    "PalindromicWidth.commutator",
-    "PalindromicWidth.justInfinite",
-    "PalindromicWidth.finiteSimple",
-    "PalindromicWidth.alternating",
-    "PalindromicWidth.unbounded",
-    "PalindromicWidth.generatingSet",
-    "PalindromicWidth.alternatingUpper",
-    "PalindromicWidth.rankBound"
+    "PalindromicWidth.simple_eq_one_after_insert",
+    "PalindromicWidth.exists_width_one_with_unbounded_commutator_width",
+    "PalindromicWidth.just_infinite_lt_top_after_insert",
+    "PalindromicWidth.finite_simple_exists_width_gt_one",
+    "PalindromicWidth.alternating_lower_bound",
+    "PalindromicWidth.unbounded_on_alternating",
+    "PalindromicWidth.linear_bound_by_generators",
+    "PalindromicWidth.alternating_upper_bound",
+    "PalindromicWidth.linear_bound_by_rank_and_generators"
   ],
   "permitted_axioms": [
     "propext",

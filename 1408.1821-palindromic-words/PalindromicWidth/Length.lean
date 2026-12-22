@@ -1,12 +1,12 @@
 module
 
-public import FinkThom.Letters
+public import PalindromicWidth.Letters
 public import Mathlib.Data.ENat.Lattice
 
 /-! # The extended-natural-valued width of §2 -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 variable {G : Type*} [Group G] {X : Set G}
 
 /-- The minimum number of palindromic factors of g, with value ∞
@@ -45,4 +45,4 @@ theorem pw_eq_one [Nontrivial G] (hw : WidthLE X 1) : pw X = 1 := by
     apply no_zero_width X
     exact (pw_le_iff X 0).mp (by simpa using (Order.lt_one_iff.mp h).le)
 
-end FinkThom
+end PalindromicWidth

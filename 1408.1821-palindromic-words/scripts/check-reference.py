@@ -1,4 +1,4 @@
-"""Check the first argument of theorem7_of_odd_order against a pinned upstream header."""
+"""Check the first argument of width_gt_one_of_odd_order_solvable against a pinned upstream header."""
 import hashlib
 from pathlib import Path
 import re
@@ -22,10 +22,10 @@ binders, result = header.groups()
 print(f"yawara/odd-order {REV} · {MODULE}", flush=True)
 print(header.group(0)[:-2], flush=True)
 
-# Compare the raw first parameter, with one common arbitrary universe.
+# Compare the definition of the first parameter, with one common arbitrary universe.
 # No axiom, theorem body or proof of the external result is introduced.
 check = """module
-import FinkThom.FeitThompson
+import PalindromicWidth.OddOrder
 import Lean
 open Lean
 set_option linter.unusedVariables false in
@@ -33,12 +33,16 @@ def PinnedFT : Prop := ∀ """ + binders + ", " + result + """
 
 run_cmd do
   let env ← getEnv
-  let some thm := env.find? ``FinkThom.theorem7_of_odd_order | throwError "missing result"
+  let some thm := env.find? ``PalindromicWidth.width_gt_one_of_odd_order_solvable | throwError "missing result"
   let some ref := env.find? ``PinnedFT | throwError "missing reference"
   unless thm.levelParams.length == 1 && ref.levelParams.length == 1 do
     throwError "unexpected number of universe parameters"
   let u := Level.param `v
-  let actual := (thm.instantiateTypeLevelParams [u]).bindingDomain!
+  let some input := env.find? ``Group.OddOrderImpliesSolvable | throwError "missing interface"
+  unless (thm.instantiateTypeLevelParams [u]).bindingDomain! ==
+      mkConst ``Group.OddOrderImpliesSolvable [u] do
+    throwError "unexpected first hypothesis"
+  let actual := input.instantiateValueLevelParams! [u]
   let expected := ref.instantiateValueLevelParams! [u]
   unless actual.eqv expected do
     throwError "type mismatch: {actual} vs {expected}"

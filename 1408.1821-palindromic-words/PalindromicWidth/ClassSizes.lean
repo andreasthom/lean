@@ -1,17 +1,17 @@
 module
 
-public import FinkThom.LiebeckShalev
+public import PalindromicWidth.ClassCovering
 
 /-! # The rank-dependent input to Theorem 8 -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 universe u
 
 /-- The lower bound on class sizes needed for the rank estimate.
 The intended rank is n − 1 on Aₙ and algebraic rank for Lie type.
 This is a hypothesis on a supplied function, including any sporadic cases. -/
-def RankClassBound (rank : ∀ (G : Type u) [Group G], ℕ) : Prop :=
+def _root_.Group.ClassSizeRankBound (rank : ∀ (G : Type u) [Group G], ℕ) : Prop :=
   ∃ d : ℕ, ∀ (G : Type u) [Group G] [Finite G] [IsSimpleGroup G],
     (∃ a b : G, a * b ≠ b * a) →
     ∀ x : G, x ≠ 1 → Nat.card G ≤ classSize x ^ (d * rank G)
@@ -78,4 +78,4 @@ theorem alternating_class_bound {n : ℕ} (hn : 5 ≤ n)
     _ ≤ classSize x ^ n := Nat.pow_le_pow_left hns _
     _ ≤ classSize x ^ (2 * (n - 1)) := Nat.pow_le_pow_right (by omega) (by omega)
 
-end FinkThom
+end PalindromicWidth

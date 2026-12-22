@@ -4,10 +4,10 @@ import re
 import sys
 
 project = Path(__file__).resolve().parents[1]
-parts = ("Basic Width Letters PalindromicWidth Muranov Involutions FeitThompson "
-         "Alternating Covering LiebeckShalev ClassSizes Consequences").split()
-files = [project / "FinkThom" / (name + ".lean") for name in parts]
-assert set(files) == set((project / "FinkThom").glob("*.lean"))
+parts = ("Basic Width Letters Length CommutatorWidth Involutions OddOrder "
+         "Alternating Covering ClassCovering ClassSizes Consequences").split()
+files = [project / "PalindromicWidth" / (name + ".lean") for name in parts]
+assert set(files) == set((project / "PalindromicWidth").glob("*.lean"))
 imports, blocks = [], []
 for path in files + [project / "Solution.lean", project / "Audit.lean"]:
     text = path.read_text()

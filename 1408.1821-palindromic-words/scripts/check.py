@@ -22,7 +22,7 @@ for dep in manifest["packages"]:
                 "Toolchain mismatch")
 print(f"Verified {len(manifest['packages'])} Git revisions and the Mathlib toolchain.", flush=True)
 
-for file in [*Path(".").glob("*.lean"), *Path("FinkThom").glob("*.lean")]:
+for file in [*Path(".").glob("*.lean"), *Path("PalindromicWidth").glob("*.lean")]:
     body = file.read_text()
     require(not file.is_symlink() and body.startswith("module\n"), f"Invalid module {file}")
     require(len(body.splitlines()) <= 10000, f"Source too long in {file}")
@@ -38,10 +38,11 @@ challenge = Path("Challenge.lean").read_text()
 require(names == ["PalindromicWidth." + n for n in re.findall(r"^theorem (\w+)", challenge, re.M)],
         "Comparator target list mismatch")
 require(challenge.count("by sorry") == len(names), "Unexpected Challenge placeholders")
-defs = re.findall(r"^(?:noncomputable )?def (\w+) ", challenge, re.M)
+defs = re.findall(r"^(?:noncomputable )?def ([\w.]+) ", challenge, re.M)
 commands = ["set_option pp.universes true", "set_option pp.explicit true",
             "set_option pp.fullNames true", "set_option pp.proofs true"]
-commands += ["#print FinkThom." + n for n in defs] + ["#check @" + n for n in names]
+commands += ["#print " + (n.removeprefix("_root_.") if n.startswith("_root_.") else
+                         "PalindromicWidth." + n) for n in defs] + ["#check @" + n for n in names]
 
 def interface(module, path):
     path.write_text("module\nimport " + module + "\n" + "\n".join(commands) + "\n")

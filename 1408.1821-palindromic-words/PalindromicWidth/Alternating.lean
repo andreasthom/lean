@@ -1,6 +1,6 @@
 module
 
-public import FinkThom.Involutions
+public import PalindromicWidth.Involutions
 
 /-! # Theorem 7, alternating groups
 
@@ -8,7 +8,7 @@ Use a conjugacy class of double transpositions. The lower bound needs an
 even permutation moving every point, including when n is even. -/
 
 public section
-namespace FinkThom
+namespace PalindromicWidth
 open Equiv Equiv.Perm
 variable {n : ℕ}
 
@@ -75,7 +75,7 @@ private theorem product_support (l : List (alternatingGroup (Fin n)))
 
 /-- Theorem 7, second assertion. The integer inequality expresses the bound
 n/4 without silently rounding down when n is not a multiple of four. -/
-theorem theorem7_alternating (n : ℕ) (hn : 5 ≤ n) :
+theorem alternating_support_bound (n : ℕ) (hn : 5 ≤ n) :
     ∃ X : Set (alternatingGroup (Fin n)), Subgroup.closure X = ⊤ ∧
       ∀ k : ℕ, WidthLE X k → n ≤ 4 * k := by
   have : IsSimpleGroup (alternatingGroup (Fin n)) :=
@@ -88,4 +88,4 @@ theorem theorem7_alternating (n : ℕ) (hn : 5 ≤ n) :
   rw [he, hg] at h
   exact h.trans (Nat.mul_le_mul_left 4 hlen)
 
-end FinkThom
+end PalindromicWidth

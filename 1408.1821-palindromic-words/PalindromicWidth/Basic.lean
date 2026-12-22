@@ -18,7 +18,7 @@ Reversal acts on words and depends on the representative.
 -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 variable {G : Type*} [Group G] {S : Set G}
 
 /-- A word in the alphabet S and inverses of letters from S. -/
@@ -129,7 +129,7 @@ theorem relation_cases {x y : G} (hx : x ∈ S) (hy : y ∈ S) (hne : x * y ≠ 
 
 /-- Lemma 2 in the form used by Theorem 4. A representative of (xy)⁻¹
 supplies a tail w even when no presentation has been fixed. -/
-theorem lemma2 (X : Set G) (hX : Subgroup.closure X = ⊤)
+theorem reversed_relations_ne_bot_after_insert (X : Set G) (hX : Subgroup.closure X = ⊤)
     (hne : ∃ a b : G, a * b ≠ b * a) :
     ∃ x ∈ X, ∃ y ∈ X, reversedRelations (insert (x * y) X) ≠ ⊥ := by
   have hn : ∃ x ∈ X, ∃ y ∈ X, x * y ≠ y * x := by
@@ -155,15 +155,15 @@ lemma generates_insert {X : Set G} (hX : Subgroup.closure X = ⊤) (z : G) :
 
 /-- Theorem 4. In fact one can adjoin the product of two original generators,
 and the proof produces even palindromes. The set X need not be finite. -/
-theorem theorem4 [IsSimpleGroup G] (X : Set G) (hX : Subgroup.closure X = ⊤)
+theorem all_palindromes_after_insert [IsSimpleGroup G] (X : Set G) (hX : Subgroup.closure X = ⊤)
     (hne : ∃ a b : G, a * b ≠ b * a) :
     ∃ x ∈ X, ∃ y ∈ X, ∀ g : G, ∃ w : List G,
       (∀ a ∈ w, a ∈ insert (x * y) X ∨ a⁻¹ ∈ insert (x * y) X) ∧
       w.Palindrome ∧ w.prod = g := by
-  obtain ⟨x, hx, y, hy, hn⟩ := lemma2 X hX hne
+  obtain ⟨x, hx, y, hy, hn⟩ := reversed_relations_ne_bot_after_insert X hX hne
   have ht := (reversedRelations_normal (generates_insert hX (x * y))).eq_bot_or_eq_top.resolve_left hn
   refine ⟨x, hx, y, hy, fun g => isPal_of_mem_reversedRelations ?_⟩
   rw [ht]
   exact Subgroup.mem_top g
 
-end FinkThom
+end PalindromicWidth

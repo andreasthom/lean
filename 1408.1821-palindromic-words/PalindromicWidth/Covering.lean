@@ -1,6 +1,6 @@
 module
 
-public import FinkThom.Involutions
+public import PalindromicWidth.Involutions
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Data.Finset.Max
 
@@ -13,7 +13,7 @@ inputs. The cardinal-power formulation avoids logarithms and rounding.
 -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 open Subgroup
 variable {G : Type*} [Group G] {X : Set G}
 
@@ -106,7 +106,7 @@ theorem large_generator_class [Finite G] [IsSimpleGroup G]
 /-- Theorem 8 with two inputs from finite simple group theory. The rank
 estimate is only asked for the group in question. Constants c and d must
 be uniform over the family to deduce the paper's absolute constant. -/
-theorem theorem8_reduction [Finite G] [IsSimpleGroup G]
+theorem width_bound_of_class_estimates [Finite G] [IsSimpleGroup G]
     (hne : ∃ a b : G, a * b ≠ b * a) (hX : closure X = ⊤) (r c d : ℕ)
     (cover : ∀ x : G, x ≠ 1 → ∀ m : ℕ, Nat.card G ≤ classSize x ^ m →
       ClassCovers x (c * m))
@@ -128,4 +128,4 @@ theorem theorem8_reduction [Finite G] [IsSimpleGroup G]
   simp only [mul_assoc]
   exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hmin)
 
-end FinkThom
+end PalindromicWidth

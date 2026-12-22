@@ -1,6 +1,6 @@
-name = "finkThom"
+name = "palindromicWidth"
 version = "0.1.0"
-defaultTargets = ["FinkThom", "Solution"]
+defaultTargets = ["PalindromicWidth", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -8,7 +8,7 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.37.1"
 
 [[lean_lib]]
-name = "FinkThom"
+name = "PalindromicWidth"
 
 [[lean_lib]]
 name = "Solution"

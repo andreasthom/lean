@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "finkThom",
+  "name": "palindromicWidth",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

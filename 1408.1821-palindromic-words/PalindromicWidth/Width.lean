@@ -1,13 +1,13 @@
 module
 
-public import FinkThom.Basic
+public import PalindromicWidth.Basic
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 
 /-! # Finite width and Corollary 6 -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 variable {G : Type*} [Group G] {S : Set G}
 
 lemma single (a : G) (ha : a ∈ S ∨ a⁻¹ ∈ S) : IsPal S a :=
@@ -68,11 +68,11 @@ lemma powers_are_palindromes {x : G} (hx : x ∈ S) (a : G) (ha : a ∈ Subgroup
 
 /-- Corollary 6, including the abelian case. Only the finite-index condition
 on nontrivial normal subgroups is needed. The witness z may already lie in X. -/
-theorem corollary6 (X : Set G) (hX : Subgroup.closure X = ⊤)
+theorem finite_width_after_insert (X : Set G) (hX : Subgroup.closure X = ⊤)
     (hji : ∀ H : Subgroup G, H.Normal → H ≠ ⊥ → H.FiniteIndex) :
     ∃ z : G, ∃ k : ℕ, WidthLE (insert z X) k := by
   by_cases hn : ∃ a b : G, a * b ≠ b * a
-  · obtain ⟨x, _, y, _, hN⟩ := lemma2 X hX hn
+  · obtain ⟨x, _, y, _, hN⟩ := reversed_relations_ne_bot_after_insert X hX hn
     have hg := generates_insert hX (x * y)
     exact ⟨x * y, finite_width_of_finite_index hg _
       (hji _ (reversedRelations_normal hg) hN) (fun _ => isPal_of_mem_reversedRelations)⟩
@@ -93,4 +93,4 @@ theorem corollary6 (X : Set G) (hX : Subgroup.closure X = ⊤)
       refine ⟨1, 0, fun g => ⟨[], by simp, ?_, le_rfl⟩⟩
       exact (Subgroup.mem_bot.mp (hb (Subgroup.mem_top g))).symm
 
-end FinkThom
+end PalindromicWidth

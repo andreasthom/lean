@@ -1,6 +1,6 @@
 module
 
-public import FinkThom.Width
+public import PalindromicWidth.Width
 
 /-!
 # Comparison with the signed alphabet in §2
@@ -10,7 +10,7 @@ letters. Lift matching positions together to preserve the palindrome.
 -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 variable {G : Type*} [Group G] {X : Set G}
 
 /-- A generator labelled true represents the generator itself. -/
@@ -57,11 +57,11 @@ lemma no_zero_width [Nontrivial G] (X : Set G) : ¬ WidthLE X 0 := by
   exact hg (by simpa [hw] using he.symm)
 
 /-- Theorem 4 with the exact width and preservation of finite generation. -/
-theorem theorem4_exact [IsSimpleGroup G] (X : Set G) (hfin : X.Finite)
+theorem width_one_finite_extension [IsSimpleGroup G] (X : Set G) (hfin : X.Finite)
     (hX : Subgroup.closure X = ⊤) (hne : ∃ a b : G, a * b ≠ b * a) :
     ∃ z : G, (insert z X).Finite ∧ Subgroup.closure (insert z X) = ⊤ ∧
       WidthLE (insert z X) 1 ∧ ¬ WidthLE (insert z X) 0 := by
-  obtain ⟨x, _, y, _, hp⟩ := theorem4 X hX hne
+  obtain ⟨x, _, y, _, hp⟩ := all_palindromes_after_insert X hX hne
   exact ⟨x * y, hfin.insert _, generates_insert hX _, width_one_iff.mpr hp, no_zero_width _⟩
 
-end FinkThom
+end PalindromicWidth

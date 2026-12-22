@@ -1,6 +1,6 @@
 module
 
-public import FinkThom.Width
+public import PalindromicWidth.Width
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
@@ -9,7 +9,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 /-! # Theorem 7. Generators of order two and the alternating groups -/
 
 @[expose] public section
-namespace FinkThom
+namespace PalindromicWidth
 open Subgroup
 variable {G : Type*} [Group G] {S : Set G}
 
@@ -94,7 +94,7 @@ theorem odd_prime_order [IsSimpleGroup G] [Finite G] (hne : ∃ a b : G, a * b �
 
 /-- In a nonabelian finite simple group a conjugacy class of involutions
 generates, but its palindromes miss every element of odd prime order. -/
-theorem theorem7_of_involution [IsSimpleGroup G] [Finite G] (hne : ∃ a b : G, a * b ≠ b * a)
+theorem width_gt_one_of_involution [IsSimpleGroup G] [Finite G] (hne : ∃ a b : G, a * b ≠ b * a)
     (hinv : ∃ x : G, x ≠ 1 ∧ x⁻¹ = x) :
     ∃ X : Set G, closure X = ⊤ ∧ ¬ WidthLE X 1 := by
   obtain ⟨x, hx, hxx⟩ := hinv
@@ -112,16 +112,16 @@ theorem theorem7_of_involution [IsSimpleGroup G] [Finite G] (hne : ∃ a b : G, 
   exact (by decide : ¬ Odd 2) ho
 
 /-- Even order suffices by Cauchy's theorem. -/
-theorem theorem7_even [IsSimpleGroup G] [Finite G] (hne : ∃ a b : G, a * b ≠ b * a)
+theorem width_gt_one_of_even_order [IsSimpleGroup G] [Finite G] (hne : ∃ a b : G, a * b ≠ b * a)
     (he : Even (Nat.card G)) :
     ∃ X : Set G, closure X = ⊤ ∧ ¬ WidthLE X 1 := by
   let := Fintype.ofFinite G
   rw [Nat.card_eq_fintype_card, even_iff_two_dvd] at he
   obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card 2 he
-  refine theorem7_of_involution hne ⟨x, fun h => ?_, ?_⟩
+  refine width_gt_one_of_involution hne ⟨x, fun h => ?_, ?_⟩
   · simp [h] at hx
   · apply inv_eq_of_mul_eq_one_right
     rw [← sq, ← hx]
     exact pow_orderOf_eq_one x
 
-end FinkThom
+end PalindromicWidth

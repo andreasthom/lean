@@ -2,28 +2,30 @@ Local verification with ./verify.sh and the pinned OddOrder checkout
 
 Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Build completed successfully (3337 jobs).
-'PalindromicWidth.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.justInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.finiteSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.generatingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.alternatingUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PalindromicWidth.rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-PalindromicWidth.simple reaches all 8 required declarations.
-PalindromicWidth.commutator reaches all 4 required declarations.
-PalindromicWidth.justInfinite reaches all 6 required declarations.
-PalindromicWidth.finiteSimple reaches all 8 required declarations.
-PalindromicWidth.alternating reaches all 5 required declarations.
-PalindromicWidth.unbounded reaches all 2 required declarations.
-PalindromicWidth.generatingSet reaches all 4 required declarations.
-PalindromicWidth.alternatingUpper reaches all 5 required declarations.
-PalindromicWidth.rankBound reaches all 5 required declarations.
+'PalindromicWidth.simple_eq_one_after_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.exists_width_one_with_unbounded_commutator_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PalindromicWidth.just_infinite_lt_top_after_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.finite_simple_exists_width_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.alternating_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.unbounded_on_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.linear_bound_by_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.alternating_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.linear_bound_by_rank_and_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+PalindromicWidth.simple_eq_one_after_insert reaches all 8 required declarations.
+PalindromicWidth.exists_width_one_with_unbounded_commutator_width reaches all 4 required declarations.
+PalindromicWidth.just_infinite_lt_top_after_insert reaches all 6 required declarations.
+PalindromicWidth.finite_simple_exists_width_gt_one reaches all 8 required declarations.
+PalindromicWidth.alternating_lower_bound reaches all 5 required declarations.
+PalindromicWidth.unbounded_on_alternating reaches all 2 required declarations.
+PalindromicWidth.linear_bound_by_generators reaches all 4 required declarations.
+PalindromicWidth.alternating_upper_bound reaches all 5 required declarations.
+PalindromicWidth.linear_bound_by_rank_and_generators reaches all 5 required declarations.
 Axiom check passed for 50 declarations.
 Challenge built with nine intentional comparison placeholders.
 Verified 9 Git revisions and the Mathlib toolchain.
-Matching Lean output for 10 definitions and 9 theorem types.
+Matching Lean output for 11 definitions and 9 theorem types.
 yawara/odd-order ba8ec35982ceecbd31ca987cbe0cee30477f4883 · OddOrder/FeitThompson.lean
 theorem feitThompson {G : Type*} [Group G] [Finite G]
     (hodd : Odd (Nat.card G)) :
