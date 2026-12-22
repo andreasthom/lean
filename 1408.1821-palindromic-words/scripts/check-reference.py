@@ -25,11 +25,18 @@ print(header.group(0)[:-2], flush=True)
 # Compare the definition of the first parameter, with one common arbitrary universe.
 # No axiom, theorem body or proof of the external result is introduced.
 check = """module
-import PalindromicWidth.OddOrder
+import Solution
 import Lean
 open Lean
 set_option linter.unusedVariables false in
 def PinnedFT : Prop := ∀ """ + binders + ", " + result + """
+
+-- Check that the source type itself can be applied at the public endpoint.
+universe u
+example {G : Type u} [Group G] [IsSimpleGroup G] [Finite G]
+    (source : PinnedFT.{u}) (hne : ∃ a b : G, a * b ≠ b * a) :
+    ∃ X : Set G, Subgroup.closure X = ⊤ ∧ 1 < PalindromicWidth.pw X :=
+  PalindromicWidth.finite_simple_exists_width_gt_one source hne
 
 run_cmd do
   let env ← getEnv
@@ -53,7 +60,7 @@ run_cmd do
       throwError "binder mismatch"
     lhs := lhs.bindingBody!
     rhs := rhs.bindingBody!
-  logInfo "MATCH. Same type up to bound variable names and universe renaming. Binder modes agree."
+  logInfo "MATCH. Same type up to bound variable names and universe renaming. Binder modes agree. The public theorem accepts the source type."
 """
 with tempfile.TemporaryDirectory() as d:
     name = Path(d) / "CheckReference.lean"

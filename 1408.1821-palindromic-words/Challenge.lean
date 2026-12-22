@@ -53,7 +53,10 @@ def _root_.Group.ExistsSimpleWithUnboundedCommutatorWidth : Prop :=
     (∃ X : Set G, X.Finite ∧ closure X = ⊤) ∧ UnboundedCommutatorWidth G
 
 /-- Odd order implies solvability, as in Feit–Thompson (1963), p. 775.
-The implicit group and instance arguments match OddOrder.feitThompson. -/
+Yawara Ishida proved this in Lean as
+[OddOrder.feitThompson](https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L586).
+This project checks the signature and takes the theorem as a hypothesis.
+It does not import the external proof. -/
 def _root_.Group.OddOrderImpliesSolvable : Prop :=
   ∀ {H : Type u} [Group H] [Finite H], Odd (Nat.card H) → Group.IsSolvable H
 

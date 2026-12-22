@@ -2,14 +2,7 @@ module
 
 public import PalindromicWidth.Involutions
 
-/-!
-# Feit–Thompson interface check
-
-The definition below reproduces the type of the declaration in
-https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L585
-with its implicit arguments preserved. No proof of the odd order theorem
-is declared here. The application must elaborate without a conversion lemma.
--/
+/-! # The odd order theorem in the first part of Theorem 7 -/
 
 @[expose] public section
 namespace PalindromicWidth
@@ -18,15 +11,15 @@ open Subgroup
 universe u
 
 /-- Odd order implies solvability, as in Feit–Thompson (1963), p. 775.
-The implicit group and instance arguments match OddOrder.feitThompson. -/
+Yawara Ishida proved this in Lean as
+[OddOrder.feitThompson](https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L586).
+This project checks the signature and takes the theorem as a hypothesis.
+It does not import the external proof. -/
 def _root_.Group.OddOrderImpliesSolvable : Prop :=
   ∀ {H : Type u} [Group H] [Finite H], Odd (Nat.card H) → Group.IsSolvable H
 
 /-- Theorem 7, first assertion, relative to Feit–Thompson.
-The first argument unfolds to the full type of @OddOrder.feitThompson,
-including the implicit group variable and the two instance arguments.
-Source: yawara/odd-order, ba8ec35982ceecbd31ca987cbe0cee30477f4883,
-OddOrder/FeitThompson.lean, lines 583–585. -/
+The full type includes the implicit group variable and the two instance arguments. -/
 theorem width_gt_one_of_odd_order_solvable.{v}
     (hOdd : Group.OddOrderImpliesSolvable.{v})
     {K : Type v} [Group K] [IsSimpleGroup K] [Finite K]

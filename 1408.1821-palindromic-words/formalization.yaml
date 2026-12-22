@@ -2,12 +2,17 @@ version: "v0.4"
 project:
   name: "Palindromic words in simple groups"
   description: >-
-    This formalization of Fink and Thom (arXiv:1408.1821v2) proves that adjoining
-    at most one generator gives palindromic width one in nonabelian simple groups
-    and finite width in just-infinite groups. Some generating sets of Aₙ have
-    width at least n/4 for every n ≥ 5. Corollary 5 assumes Muranov, Theorem 5
-    (arXiv:math/0608688). The first assertion of Theorem 7 assumes Feit–Thompson
-    (1963, p. 775). Theorem 8 assumes Liebeck–Shalev, Theorem 1.1 (2001),
+    This formalization follows the preprint (arXiv:1408.1821v2) of Fink and Thom’s article in
+    [Internat. J. Algebra Comput. 25 (2015), no. 3, 439–444](https://doi.org/10.1142/S0218196715500046).
+    Adding at most one generator gives palindromic width one in nonabelian
+    simple groups and finite width in just-infinite groups. For each n ≥ 5,
+    Aₙ has a generating set of palindromic width at least n/4.
+    Corollary 5 assumes Muranov’s Theorem 5 (arXiv:math/0608688).
+    The first part of Theorem 7 assumes Feit–Thompson (1963, p. 775).
+    Yawara Ishida proved this theorem in Lean as
+    [OddOrder.feitThompson](https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L586).
+    We check its type without importing the proof.
+    Theorem 8 assumes Liebeck–Shalev, Theorem 1.1 (2001),
     and a uniform class-size bound for a supplied rank. The latter is proved
     for Aₙ. OpenAI Codex provided substantial AI assistance.
   authors: ["Andreas Thom"]
@@ -19,6 +24,11 @@ sources:
     id: "arXiv:1408.1821v2"
     relationship: adapts
     location: "Sections 2–3, Remark 1 through Theorem 8"
+  - title: "Palindromic words in simple groups"
+    authors: ["Elisabeth Fink", "Andreas Thom"]
+    id: "https://doi.org/10.1142/S0218196715500046"
+    relationship: other
+    note: "Published version in International Journal of Algebra and Computation 25 (2015), no. 3, 439–444. The formalization follows arXiv:1408.1821v2."
   - title: "Finitely generated infinite simple groups of infinite commutator width"
     authors: ["Alexey Muranov"]
     id: "arXiv:math/0608688"
@@ -31,9 +41,9 @@ sources:
     note: "Main theorem, p. 775, assumed for the first part of Theorem 7."
   - title: "OddOrder.feitThompson"
     authors: ["Yawara Ishida"]
-    id: "https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L585"
+    id: "https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L586"
     relationship: other
-    note: "Signature comparison only. The proof is external."
+    note: "Ishida’s Lean proof of Feit–Thompson. We compare the elaborated statement without importing the proof."
   - title: "Diameters of finite simple groups: sharp bounds and applications"
     authors: ["Martin W. Liebeck", "Aner Shalev"]
     id: "https://doi.org/10.2307/3062101"

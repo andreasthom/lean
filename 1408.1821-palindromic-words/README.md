@@ -1,6 +1,8 @@
 # Palindromic words in simple groups
 
-Elisabeth Fink and Andreas Thom · [arXiv:1408.1821v2](https://arxiv.org/abs/1408.1821v2) · [Published article](https://doi.org/10.1142/S0218196715500046)
+Elisabeth Fink and Andreas Thom · [International Journal of Algebra and Computation 25 (2015), no. 3, 439–444](https://doi.org/10.1142/S0218196715500046)
+
+The formalization follows [arXiv:1408.1821v2](https://arxiv.org/abs/1408.1821v2).
 
 [Solution.lean](Solution.lean) proves nine statements. [Challenge.lean](Challenge.lean) gives their independent Mathlib-only formulation. Each external input appears as a hypothesis of the result that needs it.
 
@@ -17,6 +19,13 @@ Elisabeth Fink and Andreas Thom · [arXiv:1408.1821v2](https://arxiv.org/abs/140
 The hypotheses are `Group.ExistsSimpleWithUnboundedCommutatorWidth`,
 `Group.OddOrderImpliesSolvable`, `Group.LinearClassCovering` and
 `Group.ClassSizeRankBound`. Their definitions are visible in the Challenge.
+
+Yawara Ishida proved the odd order theorem in Lean as
+[`OddOrder.feitThompson`](https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L586)
+([Lean Eval](https://lean-lang.org/eval/problems/feit_thompson/)).
+[Our check](scripts/check-reference.py) matches the unfolded
+`Group.OddOrderImpliesSolvable` to that declaration, including its implicit arguments.
+The proof remains external, so the first part of Theorem 7 is conditional here.
 
 ## Proof and scope
 
@@ -39,6 +48,6 @@ python3 scripts/bundle.py /tmp/PalindromicWords.lean
 lake env lean --trust=0 -DwarningAsError=true /tmp/PalindromicWords.lean
 ```
 
-[Audit](Audit.lean) checks proof dependencies and axioms. [Local log](Verification.txt) records the tests. The only placeholders are the nine comparison targets in Challenge. Pass a separate checkout of [Ishida’s OddOrder](https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L585) to `./verify.sh` to compare its theorem signature. Its proof is neither copied nor imported.
+[Audit](Audit.lean) checks proof dependencies and axioms. [Local log](Verification.txt) records the tests. The only placeholders are the nine comparison targets in Challenge. To repeat the signature check, pass the path to an OddOrder checkout containing the cited revision to `./verify.sh`.
 
 Lean formalization by Andreas Thom with [substantial OpenAI Codex assistance](formalization.yaml). [Apache-2.0](../LICENSE). [Mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf) and the external OddOrder reference use Apache-2.0.

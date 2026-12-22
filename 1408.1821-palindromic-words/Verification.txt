@@ -30,7 +30,7 @@ yawara/odd-order ba8ec35982ceecbd31ca987cbe0cee30477f4883 · OddOrder/FeitThomps
 theorem feitThompson {G : Type*} [Group G] [Finite G]
     (hodd : Odd (Nat.card G)) :
     Group.IsSolvable G
-MATCH. Same type up to bound variable names and universe renaming. Binder modes agree.
+MATCH. Same type up to bound variable names and universe renaming. Binder modes agree. The public theorem accepts the source type.
 
 Standalone file from scripts/bundle.py checked with --trust=0 -DwarningAsError=true.
 The same dependency and axiom checks passed.
