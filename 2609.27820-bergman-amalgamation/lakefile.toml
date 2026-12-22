@@ -4,8 +4,8 @@ defaultTargets = ["Solution"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.37.1"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "CatlinDAngelo"

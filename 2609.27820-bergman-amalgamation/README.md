@@ -1,6 +1,6 @@
 # Bergman’s amalgamation problem over the circle
 
-Andreas Thom · [arXiv:2609.27820v2](https://arxiv.org/abs/2609.27820v2) · Lean and Mathlib v4.37.1 · Apache-2.0
+Andreas Thom · [arXiv:2609.27820v2](https://arxiv.org/abs/2609.27820v2) · Lean and Mathlib v4.37.0 · Apache-2.0
 
 **Propositions C and A and Theorem B, conditional on one external literature result.**
 The certificate assumes the Grassmannian case of D. W. Catlin and J. P. D’Angelo, [*An isometric imbedding theorem for holomorphic bundles*](https://doi.org/10.4310/MRL.1999.v6.n1.a4), Math. Res. Lett. 6 (1999), Theorem 1, p. 44. Its proof lies outside the scope of this project. Lean checks the hypotheses for the kernels used in the paper and proves the deductions from this result.
@@ -48,7 +48,7 @@ The declarations used by the proof are listed in [Audit.lean](Audit.lean).
 
 * [TauCeti v4.37.0](https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8) provides the Plücker and Fubini–Study results, Schur polynomials, Weyl modules, restriction to the unitary group, character orthogonality and the [Lie group structure on unitary groups](https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Geometry/Manifold/Instances/Unitary.lean).
 * [PaperLib from Google DeepMind](https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/RepresentationTheory/Compact/BochnerGodement/Pontryagin.lean) provides the central Fourier theorem `TauCeti.isPositiveType_iff_characterFourierCoeff_of_isClassFunction` and its scalar formula.
-* The [Lake manifest](lake-manifest.json) pins both revisions. The project builds them against Mathlib v4.37.1.
+* The [Lake manifest](lake-manifest.json) pins both revisions. Lean and Mathlib v4.37.0 match the versions pinned by both libraries.
 
 ## Verification
 

@@ -1,4 +1,4 @@
-Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
 Build completed successfully (12388 jobs).
 def CatlinDAngelo.Grassmannian.eventualHermitianSquares : ℕ → Prop :=
 fun m =>

@@ -60,7 +60,7 @@ related_formalizations:
     relationship: adapts
     note: >-
       Nine Apache-2.0 Lean files from BanachProbability provide the complex
-      Schatten estimates. The changes for Lean 4.37.1 are documented in README.md.
+      Schatten estimates. The changes for Lean 4.37.x are documented in README.md.
 classification:
   arxiv: ["math.GR"]
   msc2020: ["22C05", "22E46", "32L05"]

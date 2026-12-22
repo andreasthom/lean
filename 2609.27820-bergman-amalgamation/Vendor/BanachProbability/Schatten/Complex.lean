@@ -1,4 +1,4 @@
--- Modified for Lean and Mathlib 4.37.1 in the Bergman certificate.
+-- Modified for Lean and Mathlib 4.37.x in the Bergman certificate.
 module
 
 public import BanachProbability.Schatten.Horn

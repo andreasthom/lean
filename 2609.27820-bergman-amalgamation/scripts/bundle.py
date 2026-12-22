@@ -48,7 +48,7 @@ import all PaperLib.RepresentationTheory.Compact.BochnerGodement.Pontryagin
 /-!
 # Bergman's amalgamation problem over the circle
 
-Andreas Thom, arXiv:2609.27820v2. Lean and Mathlib v4.37.1.
+Andreas Thom, arXiv:2609.27820v2. Lean and Mathlib v4.37.0.
 The imports require TauCeti and PaperLib as pinned in lake-manifest.json.
 This conditional formalization follows Sections 2–5. See Bergman.paper_certificate
 for the single Catlin–D’Angelo hypothesis and the statements proved from it.
