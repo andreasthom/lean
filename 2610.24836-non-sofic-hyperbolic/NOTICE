@@ -6,8 +6,11 @@ from OpenAI, "A torsion-free hyperbolic group that is not residually finite",
 family 252, Apache License 2.0.
 https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean
 The extracts use Lean modules, import Mathlib directly, and adapt the rank
-and row-span identities to Mathlib 4.37.1. No upstream model is assumed.
+and row-span identities to Mathlib 4.37.0. No upstream model is assumed.
 
 Mathlib is an external Apache-2.0 dependency.
-https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+The solution imports PaperLib (Google DeepMind) and Tau Ceti, both Apache-2.0.
+https://github.com/google-deepmind/formal-papers/tree/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
 The manifest records all transitive dependencies. Each retains its own licence.

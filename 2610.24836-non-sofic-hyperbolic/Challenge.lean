@@ -70,14 +70,14 @@ open Set Real Filter Topology
 
 def TorsionFree (H : Type) [Group H] := ∀ g : H, ∀ n : ℕ, n ≠ 0 → g^n = 1 → g = 1
 
-/-- Thin geodesic triangles in the vertex metric of a Cayley graph for a finite generating set. -/
+open scoped Pointwise in
+/-- Four-point hyperbolicity of the word metric. Since S contains 1 and
+is symmetric, S ^ n is precisely the closed word ball of radius n. -/
 def Hyperbolic (H : Type) [Group H] :=
-  ∃ (m : ℕ) (S : Group.Generators H (Fin m)) (δ : ℕ),
-  let d := fun x y => S.wordLength (x⁻¹*y)
-  let side := fun a b (p : ℕ → H) => p 0 = a ∧ p (d a b) = b ∧
-    ∀ i j, i ≤ j → j ≤ d a b → d (p i) (p j) = j-i
-  ∀ a b c p q r, side a b p → side a c q → side c b r → ∀ i ≤ d a b,
-    (∃ j ≤ d a c, d (p i) (q j) ≤ δ) ∨ ∃ j ≤ d c b, d (p i) (r j) ≤ δ
+  ∃ S : Set H, S.Finite ∧ (1 : H) ∈ S ∧ S⁻¹ = S ∧ Subgroup.closure S = ⊤ ∧
+  let d := fun x y : H => ((sInf {n : ℕ | x⁻¹ * y ∈ S ^ n} : ℕ) : ℝ)
+  ∃ δ : ℝ, 0 ≤ δ ∧ ∀ x y z w : H,
+    d x y + d z w ≤ max (d x z + d y w) (d x w + d y z) + 2 * δ
 
 /-- Hyperbolic comparison in the vertex-to-side form of the law of cosines.
 The first conjunct gives points at every distance along a shortest segment. -/
@@ -189,19 +189,11 @@ structure TriangleGeometry : Prop where
   cover : ∀ (D : Diagram) {X : Type} [MetricSpace X] (C : D.Charts X),
     Function.Bijective C.assemble → CompactSpace X → PathConnectedSpace X →
     LocalCAT X → C.Presentation → Nonempty (Lifted D.GroupOf X)
-  /-- Hopf–Rinow I.3.7 and Cartan–Hadamard II.4.1. -/
-  globalCAT : ∀ {H X : Type} [Group H] [MetricSpace X] (B : Lifted H X),
-    ProperSpace B.Y ∧ CATon (Set.univ : Set B.Y)
-  /-- II.1.4 and contractibility by geodesic contraction, II.1.5. -/
-  contract : ∀ {Y : Type} [MetricSpace Y] [Nonempty Y], CATon (Set.univ : Set Y) → ContractibleSpace Y
-  geodesic : ∀ {Y : Type} [MetricSpace Y], CATon (Set.univ : Set Y) →
-    ∀ (p : C(unitInterval,Y)) (v : ℝ), 0 < v → LocalLine p v → dist (p 0) (p 1) = v
-  /-- II.2.8 for a finite cyclic isometry group. -/
-  fixed : ∀ {Y : Type} [MetricSpace Y] [Nonempty Y] [CompleteSpace Y],
-    CATon (Set.univ : Set Y) → ∀ g : Y ≃ᵢ Y, ∀ n : ℕ, n ≠ 0 → g^n = 1 → ∃ y, g y = y
-  /-- III.H and Švarc–Milnor I.8.19 for a proper CAT(-1) space. -/
-  milnor : ∀ {H Y : Type} [Group H] [MetricSpace Y] [Nonempty Y] [ProperSpace Y],
-    CATon (Set.univ : Set Y) → ∀ ρ : H →* (Y ≃ᵢ Y), Geometric ρ → Hyperbolic H
+  /-- Metric Cartan–Hadamard, II.4.1. -/
+  globalCAT : ∀ {Y : Type} [MetricSpace Y] [ProperSpace Y] [SimplyConnectedSpace Y],
+    (∀ x y : Y, ∀ ε : ℝ, 0 < ε →
+      ∃ z, dist x z ≤ dist x y / 2 + ε ∧ dist z y ≤ dist x y / 2 + ε) →
+    LocalCAT Y → CATon (Set.univ : Set Y)
 
 def Realized (D : Diagram) : Prop :=
   Nonempty D.T ∧ ∃ (X : Type) (_ : MetricSpace X) (C : D.Charts X),
@@ -225,11 +217,6 @@ def SoficQuotientsCriterion :=
   SubgroupsSofic →
   (∀ (H : Type) [Group H], Nontrivial H → TorsionFree H → Hyperbolic H → HasSoficQuotient H) →
   ∀ (H : Type) [Group H], TorsionFree H → Hyperbolic H → ResiduallySofic H
-
-/-- Elek–Szabó, On sofic groups, Theorem 1(a), restricted to subgroups of
-products obtained from the diagonal map into separating quotients. -/
-def SoficOfResiduallySofic :=
-  ∀ (H : Type) [Group H], ResiduallySofic H → Sofic H
 
 section Cubes
 open Set
@@ -280,15 +267,12 @@ theorem theoremA (geo : TriangleGeometry) :
       ¬ Sofic D.GroupOf := by sorry
 
 /-- Corollary B. The group here need not be the group in Theorem A. -/
-theorem corollaryB (geo : TriangleGeometry) (criterion : SoficQuotientsCriterion)
-    (closure : SoficOfResiduallySofic) :
+theorem corollaryB (geo : TriangleGeometry) (criterion : SoficQuotientsCriterion) :
     ∃ (H : Type) (_ : Group H), Nontrivial H ∧ TorsionFree H ∧ Hyperbolic H ∧
       ¬ HasSoficQuotient H := by sorry
 
-/-- The observation after Theorem A. The final input is the residual
-finiteness case in the proof of Elek–Szabó, Theorem 2. -/
+/-- The observation after Theorem A. -/
 theorem no_cubulation (cubeRF : CubulatedHyperbolicRF)
-    (rf : ∀ (H : Type) [Group H], Group.ResiduallyFinite H → Sofic H)
     (H : Type) [Group H] (hh : Hyperbolic H) (hn : ¬ Sofic H) : ¬ Cubulated H := by sorry
 
 section Coordinates

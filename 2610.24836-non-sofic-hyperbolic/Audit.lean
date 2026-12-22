@@ -5,6 +5,7 @@ import all NonSofic.TraceRank
 import all NonSofic.Cubulation
 import all NonSofic.Blocks
 import all NonSofic.TriangleGeometry
+import all NonSofic.Comparison
 import all NonSofic.Complex
 import all NonSofic.Contradiction
 import all NonSofic.Geometry
@@ -14,6 +15,7 @@ import all NonSofic.SoficQuotients
 import all NonSofic.Lines
 import all NonSofic.Links
 import all NonSofic.Lower
+import all NonSofic.Orbit
 import all NonSofic.Obstruction
 import all NonSofic.Parameters
 import all NonSofic.Rank
@@ -42,6 +44,13 @@ run_cmd do
       ``four_edges, ``not_null, ``lift_local, ``angle_test, ``links, ``immersion,
       ``corner_L, ``corner_R, ``corner_A, ``corner_O, ``Girth.ten, ``prefix_error, ``quantitative,
       ``sum_degree, ``obstruction]),
+    (``example_group, [``cover_proper, ``midpoint_comparison, ``no_closed_local, ``finite_order_fixed,
+      ``TauCeti.IsLengthSpace.properSpace_of_locallyCompactSpace,
+      ``TauCeti.IsCATZeroSpace.contractibleSpace, ``TauCeti.exists_forall_smul_eq_of_isBounded_orbit,
+      ``Metric.IsCATNegOneSpace.toIsCATZeroSpace, ``Metric.IsCATNegOneSpace.isGromovHyperbolic,
+      ``orbit_embedding, ``orbit_hyperbolic, ``Group.IsFiniteSymmGenSet.isRoughlyGeodesic,
+      ``Metric.IsQuasiIsometricEmbedding.isGromovHyperbolic_of_isRoughlyGeodesic,
+      ``Metric.isGromovHyperbolicWith_iff_four_point]),
     (``Girth.regular, [``Girth.labelsAt, ``Girth.pointsOn]),
     (``Girth.ten, [``Girth.from_point, ``Girth.four, ``Girth.six, ``Girth.eight, ``Girth.step]),
     (``obstruction, [``sum_lower, ``sum_upper, ``budget, ``tensor, ``certificate, ``full_line,
@@ -50,8 +59,9 @@ run_cmd do
       ``lower_fraction, ``fourWalks, ``modelMatrix_gram_sq_trace, ``trace_sq_le_rank_mul_trace_sq,
       ``rank_reduction_half, ``exists_full_rank_minor, ``pow_card_sub_rank_dvd_det,
       ``det_abs_le_prod_row_norm, ``upper, ``factor, ``rank_diff, ``rank_change]),
-    (``corollaryB, [``theoremA, ``subgroups]),
-    (``no_cubulation, []),
+    (``corollaryB, [``theoremA, ``subgroups, ``sofic_of_residually_sofic, ``sofic_iff,
+      ``Group.isSofic_of_forall_ne_one_exists_monoidHom]),
+    (``no_cubulation, [``sofic_of_residually_finite, ``sofic_iff, ``Group.isSofic_of_residuallyFinite]),
     (``counts, [``edge_count, ``face_count, ``card_J, ``card_I, ``inc_card]),
     (``rank_H, [``Matrix.rank_vecMulVec_le]),
     (``q_prime, [``Mathlib.Tactic.Primality.prime_of_lucasCheck])]

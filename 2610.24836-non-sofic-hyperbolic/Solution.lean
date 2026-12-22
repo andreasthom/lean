@@ -11,8 +11,7 @@ theorem theoremA (geo : TriangleGeometry) :
   exact ⟨complex,example_group geo⟩
 
 /-- Corollary B. The group here need not be the group in Theorem A. -/
-theorem corollaryB (geo : TriangleGeometry) (criterion : SoficQuotientsCriterion)
-    (closure : SoficOfResiduallySofic) :
+theorem corollaryB (geo : TriangleGeometry) (criterion : SoficQuotientsCriterion) :
     ∃ (H : Type) (_ : Group H), Nontrivial H ∧ TorsionFree H ∧ Hyperbolic H ∧
       ¬ HasSoficQuotient H := by
   by_contra neg
@@ -21,13 +20,11 @@ theorem corollaryB (geo : TriangleGeometry) (criterion : SoficQuotientsCriterion
     by_contra hq
     exact neg ⟨H, inferInstance,hne,ht,hh,hq⟩
   obtain ⟨D,_,ht,hh,hns⟩ := theoremA geo
-  exact hns (closure _ (criterion subgroups every _ ht hh))
+  exact hns (sofic_of_residually_sofic _ (criterion subgroups every _ ht hh))
 
-/-- The observation after Theorem A. The final input is the residual
-finiteness case in the proof of Elek–Szabó, Theorem 2. -/
+/-- The observation after Theorem A. -/
 theorem no_cubulation (cubeRF : CubulatedHyperbolicRF)
-    (rf : ∀ (H : Type) [Group H], Group.ResiduallyFinite H → Sofic H)
     (H : Type) [Group H] (hh : Hyperbolic H) (hn : ¬ Sofic H) : ¬ Cubulated H := by
-  exact fun hc => hn (rf H (cubeRF H hh hc))
+  exact fun hc => hn (sofic_of_residually_finite H (cubeRF H hh hc))
 
 end NonSofic

@@ -4,8 +4,18 @@ defaultTargets = ["NonSofic", "Solution"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.37.1"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.37.0"
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823"
 
 [[lean_lib]]
 name = "NonSofic"

@@ -1,5 +1,5 @@
 module
-public import NonSofic.TriangleGeometry
+public import NonSofic.Orbit
 public import NonSofic.Girth
 
 @[expose] public noncomputable section
@@ -18,7 +18,7 @@ theorem lift_local (B : Lifted H X) (γ : C(unitInterval,B.Y)) (v : ℝ)
   rw [← hV _ ha.2 _ hb.2]
   exact hU _ ha.1 _ hb.1
 
-theorem not_null (geo : TriangleGeometry) (B : Lifted H X)
+theorem not_null (B : Lifted H X)
     (hc : CATon (Set.univ : Set B.Y)) {x : X} (p : Path x x) (v : ℝ) (hv : 0 < v)
     (hl : LocalLine p v) : ¬ p.Homotopic (Path.refl x) := by
   intro he
@@ -33,22 +33,22 @@ theorem not_null (geo : TriangleGeometry) (B : Lifted H X)
     rw [B.cov.liftPath_const] at heq
     exact heq
   have hl' : LocalLine γ v := lift_local B γ v (by rw [hproj]; exact hl)
-  have heq := geo.geodesic hc γ v hv hl'
-  rw [hstart,hend,dist_self] at heq
-  exact hv.ne heq
+  have := midpoint_comparison hc
+  exact no_closed_local γ v hv hl' (hend.trans hstart.symm)
 
-theorem torsion (geo : TriangleGeometry) (B : Lifted H X) [Nonempty B.Y]
+theorem torsion (B : Lifted H X) [Nonempty B.Y]
     (hc : CATon (Set.univ : Set B.Y)) : TorsionFree H := by
   intro g n hn he
   have hm : (B.action g)^n = 1 := by rw [← map_pow,he,map_one]
-  obtain ⟨y,hy⟩ := geo.fixed hc _ n hn hm
+  have := midpoint_comparison hc
+  obtain ⟨y,hy⟩ := finite_order_fixed _ n hn hm
   exact B.free g y hy
 
 theorem faces_exist : Nonempty Face := by
   apply Fintype.card_pos_iff.mp
   rw [face_count]; norm_num [r_val,s,q_val]
 
-theorem four_edges {D : Diagram} (geo : TriangleGeometry) (C : D.Charts X)
+theorem four_edges {D : Diagram} (C : D.Charts X)
     (B : Lifted D.GroupOf X) (hc : CATon (Set.univ : Set B.Y))
     (hpre : C.Presentation) (hang : C.Angles)
     (a b c d : D.A) (hab : a ≠ b) (hbc : b ≠ c) (hcd : c ≠ d) (hda : d ≠ a)
@@ -61,12 +61,12 @@ theorem four_edges {D : Diagram} (geo : TriangleGeometry) (C : D.Charts X)
   rw [mul_assoc (D.mid a * _) (D.mid c)] at he
   have he' := congrArg E he
   rw [map_mul,hE,hE,map_one] at he'
-  apply not_null geo B hc _ v hv hl
+  apply not_null B hc _ v hv hl
   apply Path.Homotopic.Quotient.exact
   exact congrArg (fun z : (FundamentalGroup X C.v)ᵐᵒᵖ => z.unop.toPath) he'
 
 /-- Lemma 4.3. All four turns, including the closing turn, are checked. -/
-theorem rectangles (g : GirthTen K) (geo : TriangleGeometry) (C : complex.Charts X)
+theorem rectangles (g : GirthTen K) (C : complex.Charts X)
     (B : Lifted G X) (hc : CATon (Set.univ : Set B.Y))
     (hpre : C.Presentation) (hang : C.Angles)
     (i : I) (u u' v v' : U) (hu : u ≠ u') (hv : v ≠ v') :
@@ -78,7 +78,7 @@ theorem rectangles (g : GirthTen K) (geo : TriangleGeometry) (C : complex.Charts
   let d : AE := (j,u,v')
   unfold rect edgesA
   simp only [dite_eq_left (retained i.val i.property)]
-  exact four_edges geo C B hc hpre hang a b c d
+  exact four_edges C B hc hpre hang a b c d
     (fun e => hu (congrArg (fun t : AE => t.2.1) e))
     (fun e => hv (congrArg (fun t : AE => t.2.2) e))
     (fun e => hu.symm (congrArg (fun t : AE => t.2.1) e))
@@ -110,10 +110,13 @@ theorem example_group (geo : TriangleGeometry) :
     Realized complex ∧ TorsionFree G ∧ Hyperbolic G ∧ ¬ Sofic G := by
   obtain ⟨X,m,C,hC,hk,hp,hl,he,ha⟩ := geo.links complex faces_exist angle_test
   obtain ⟨B⟩ := geo.cover complex C hC hk hp hl he
-  obtain ⟨hproper,hcat⟩ := geo.globalCAT B
+  have hproper := cover_proper B
+  have hcat := geo.globalCAT B.length B.cat
   have : Nonempty B.Y := ⟨(B.onto C.v).choose⟩
-  refine ⟨⟨faces_exist,X,m,C,hC,hk,hp,hl,he,B,hproper,hcat,geo.contract hcat⟩,
-    torsion geo B hcat,geo.milnor hcat B.action B.geometric,?_⟩
-  exact not_sofic edgesA edgesL edgesR triangles_hold (rectangles (Girth.ten K) geo C B hcat he ha)
+  have := midpoint_comparison hcat
+  refine ⟨⟨faces_exist,X,m,C,hC,hk,hp,hl,he,B,hproper,hcat,
+    TauCeti.IsCATZeroSpace.contractibleSpace⟩,
+    torsion B hcat,orbit_hyperbolic hcat B.action B.geometric,?_⟩
+  exact not_sofic edgesA edgesL edgesR triangles_hold (rectangles (Girth.ten K) C B hcat he ha)
 
 end NonSofic

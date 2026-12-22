@@ -4,13 +4,13 @@ project:
   description: >-
     Sandhu and Thom (arXiv:2610.24836v1) construct a finite locally CAT(−1)
     triangle complex with torsion-free, word-hyperbolic, non-sofic fundamental group.
-    Lean proves the girth bound for D(5,q) directly over any field and verifies the permutation
-    obstruction. Theorem A assumes the geometric inputs of §4, including the
-    cellular presentation, link and covering results, and Bridson–Haefliger
-    I.3.7, I.7.13, I.8.19, II.1.4, II.2.8, II.4.1, II.5.2, II.5.6 and III.H.
-    Corollary B adds Kapovich–Wise 3.4 and Elek–Szabó 1(a).
-    The cubulation consequence uses Agol 1.1, Haglund–Wise 4.4 and the
-    residual finiteness case of Elek–Szabó 2. OpenAI Codex provided substantial AI assistance.
+    Lean proves the girth bound for D(5,q) over every field and the permutation
+    obstruction. Theorem A assumes the metric realization, cellular presentation,
+    link criterion and universal cover with deck action of §4, and metric
+    Cartan–Hadamard (Bridson–Haefliger I.7, II.5.2, II.5.6 and II.4.1).
+    Corollary B adds Kapovich–Wise 3.4. The cubulation consequence assumes
+    residual finiteness from Agol 1.1 and Haglund–Wise 4.4.
+    OpenAI Codex provided substantial AI assistance.
   authors: ["Andreas Thom"]
   responsible_maintainers: ["Andreas Thom"]
   license: Apache-2.0
@@ -64,7 +64,13 @@ sources:
 related_formalizations:
   - id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean"
     relationship: builds-on
-    note: "Selected Apache-2.0 results on minors, ranks, block matrices and grid interpolation ported to Lean 4.37.1."
+    note: "Selected Apache-2.0 results on minors, ranks, block matrices and grid interpolation ported to Lean 4.37.0."
+  - id: "https://github.com/google-deepmind/formal-papers/tree/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib"
+    relationship: builds-on
+    note: "Google DeepMind, PaperLib. Imported results on sofic groups, Hopf–Rinow, curvature comparison and Gromov hyperbolicity."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Topology/MetricSpace/CATZero/Circumcenter.lean#L158"
+    relationship: builds-on
+    note: "Tau Ceti project. Imported TauCeti.exists_forall_smul_eq_of_isBounded_orbit."
 classification:
   arxiv: ["math.GR"]
   msc2020: ["20F67", "20E26", "20F65", "05C38", "15A03"]
