@@ -23,11 +23,6 @@ open scoped commutatorElement
 
 namespace ShortestWords
 
-def lower (n : ℕ) : Subgroup F := (⊤ : Subgroup F).lowerCentralSeries (n-1)
-def girth (H : Subgroup F) : ℕ := sInf {k | ∃ w ∈ H, w ≠ (1 : F) ∧ norm w = k}
-def alpha (n : ℕ) := girth (lower n)
-def beta (n : ℕ) := girth (Subgroup.derivedSeries F n)
-
 theorem lower_comm {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
     ⁅lower m,lower n⁆ ≤ lower (m+n) := by
   unfold lower

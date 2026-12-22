@@ -58,11 +58,6 @@ with tempfile.TemporaryDirectory() as d:
     path = Path(d) / "Inspect.lean"
     first = interface(config["challenge_module"], path)
     second = interface(config["solution_module"], path)
-    # Lean shares auxiliary numeral proofs within a file. Their generated
-    # names depend on module boundaries. Check actual conversion below.
-    def normalize(s):
-        return re.sub(r"ShortestWords\.\w+\._proof_\d+\b", "_auxProof", s)
-    first, second = normalize(first), normalize(second)
     if first != second:
         print("\n".join(difflib.unified_diff(first.splitlines(), second.splitlines()))[:2000])
         raise SystemExit("Printed interfaces differ")

@@ -19,11 +19,6 @@ namespace ShortestWords
 open Real Filter
 open scoped Topology
 
-def alphaRatio (n : ℕ) := log (alpha n) / log n
-def betaRatio (n : ℕ) := logb 2 (beta n) / n
-def alphaRate := sInf (alphaRatio '' Set.Ici 2)
-def betaRate := sInf (betaRatio '' Set.Ici 1)
-
 theorem log_alpha_nonneg (m : ℕ) : 0 ≤ log (alpha m) :=
   log_nonneg (by exact_mod_cast alpha_pos m)
 
@@ -125,8 +120,5 @@ theorem rate_order : alphaRate ≤ betaRate := by
   exact div_le_div_of_nonneg_right (log_le_log
     (by exact_mod_cast alpha_pos (2^n)) (by exact_mod_cast alpha_beta n))
     (mul_nonneg (by positivity) (log_pos (by norm_num)).le)
-
-/-- Malestein–Putman, Theorem 1.2, specialized to rank two. -/
-def LinearDepthBound : Prop := ∀ n : ℕ, 0 < n → n ≤ alpha n
 
 end ShortestWords

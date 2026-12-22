@@ -21,15 +21,6 @@ namespace ShortestWords
 
 open Real
 
-def Detects (m : ℕ) (w : F) : Prop :=
-  ∃ (G : Type) (_ : Group G) (_ : Finite G) (_ : Group.IsNilpotent G),
-    Nat.card G ≤ m ∧ ∃ f : F →* G, f w ≠ 1
-
-def UniformBound (n m : ℕ) : Prop :=
-  0 < m ∧ ∀ w : F, w ≠ 1 → norm w ≤ n → Detects m w
-
-def residual (n : ℕ) := sInf {m | UniformBound n m}
-
 theorem finite_detection (w : F) : ∃ m : ℕ, w ≠ 1 → Detects m w := by
   by_cases hw : w = 1
   · exact ⟨1,fun h => (h hw).elim⟩

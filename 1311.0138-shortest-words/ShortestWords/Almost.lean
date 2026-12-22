@@ -22,16 +22,6 @@ namespace ShortestWords
 open Real Filter
 open scoped Matrix.Norms.L2Operator Topology
 
-abbrev SU (k : ℕ) := Matrix.specialUnitaryGroup (Fin k) ℂ
-
-def deviation {k : ℕ} (a : SU k) : ℝ := ‖a.val - 1‖
-
-/-- Corollary 3.3 of *Convergent sequences in discrete groups* restricted to
-SU(k), with tolerance 1/3 and one nonidentity word. -/
-def SmallWord (k : ℕ) := ∃ w : F, w ≠ 1 ∧ ∀ f : F →* SU k, deviation (f w) ≤ 1 / 3
-
-def amplitude (k : ℕ) (w : F) := sSup (Set.range fun f : F →* SU k => deviation (f w))
-
 variable {k : ℕ}
 
 theorem dev_nonneg (a : SU k) : 0 ≤ deviation a := norm_nonneg _

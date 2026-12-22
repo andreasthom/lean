@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Andreas Thom
 -/
 module
+public import ShortestWords.Definitions
 public import TauCeti.GroupTheory.FreeGroup.Reduce
 public import TauCeti.GroupTheory.Nilpotent.LowerCentralSeries
 public import Mathlib.Tactic.Group
@@ -18,8 +19,6 @@ open FreeGroup Subgroup
 open scoped commutatorElement
 
 namespace ShortestWords
-
-abbrev F := FreeGroup (Fin 2)
 
 def pair : ℕ → F × F
   | 0 => (of 0, of 1)
@@ -96,7 +95,7 @@ theorem Clean.step {a b : F} (h : Clean a b) :
       intro hz
       have hz' : b*a = 1 := mul_eq_one_comm.mp (norm_eq_zero.mp hz)
       have := norm_mul_add_two_mul_cancelLength b a
-      rw [hz', norm_one, h.rev] at this
+      rw [hz', FreeGroup.norm_one, h.rev] at this
       omega
     omega
   have hl : cancelLength b⁻¹ (a*b) = 0 := by

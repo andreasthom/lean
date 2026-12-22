@@ -8,6 +8,8 @@ Andreas Thom is the formalization author and maintainer. OpenAI Codex provided s
 
 ## Results
 
+[Definitions](ShortestWords/Definitions.lean) gives the solution interface independently of Challenge.
+
 Write α(n) and β(n) for the shortest nonidentity word lengths in the lower central
 and derived series of the free group on two generators. The whole group occurs
 at indices 1 and 0 respectively. Put μ = (3 + √17)/2, ρ = 1 + √2, ν = log μ / log ρ and δ = 1/ν.

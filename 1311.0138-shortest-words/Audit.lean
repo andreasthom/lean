@@ -5,6 +5,7 @@ import all ShortestWords.Almost
 import all ShortestWords.Blocks
 import all ShortestWords.Cancellation
 import all ShortestWords.Construction
+import all ShortestWords.Definitions
 import all ShortestWords.Depth
 import all ShortestWords.Growth
 import all ShortestWords.Limits

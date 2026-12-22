@@ -22,11 +22,6 @@ namespace ShortestWords
 
 open Real
 
-def mu : ℝ := (3 + √17) / 2
-def rho : ℝ := 1 + √2
-def nu := log mu / log rho
-def delta := log rho / log mu
-
 theorem mu_gt : 2 < mu := by
   unfold mu
   nlinarith [sq_sqrt (by norm_num : (0:ℝ) ≤ 17), sqrt_nonneg 17]

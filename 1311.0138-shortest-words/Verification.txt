@@ -9,8 +9,7 @@ Audit.lean checked 86 declarations and all listed proof paths.
 #print axioms for the seven targets returned propext, Classical.choice and Quot.sound.
 The 21 shared definitions passed Lean equality checks by reflexivity.
 Lean accepted all seven solution terms at the independent statement types.
-The textual comparison normalizes names of auxiliary proofs generated for numerals.
-The equality checks use the original Lean terms.
+The printed interfaces agree including generated names for auxiliary numeral proofs.
 
 The proof of shortest_words uses the construction and both growth recursions,
 the bounds on cancellation for Nielsen tuples and the two cyclic orders.
