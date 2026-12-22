@@ -1,12 +1,12 @@
 module
 
-public import CatlinDAngelo.Grassmannian
+public import Grassmannian.HermitianSquares
 public import Bergman.Curvature
 
 /-! Product estimates and the positive-type conclusion of §2. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix
 open scoped Matrix ComplexOrder
 
@@ -139,7 +139,7 @@ lemma product_positive (fs : FubiniStudy m) (k : Fin s → ℕ)
 /-- Apply the Grassmannian case of Catlin–D’Angelo to the product kernel
 and restrict the resulting square decomposition to unitary graphs. -/
 theorem eventual_positive_type (emb : PluckerEmbedding m) (fs : FubiniStudy m)
-    (cd : CatlinDAngelo.Grassmannian.eventualHermitianSquares m)
+    (hSquares : Grassmannian.eventualHermitianSquares m)
     (k : Fin s → ℕ) (hp : ∀ i, k i ≠ 0) (hk : ∃ j, k j = 1) :
     ∃ N : ℕ, ∀ n ≥ N, PositiveType (fun u : U m => Q k u ^ n) := by
   have diag (V : Frame m) (hv : FullFrame V) : 0 < (productKernel k V V).re := by
@@ -149,7 +149,7 @@ theorem eventual_positive_type (emb : PluckerEmbedding m) (fs : FubiniStudy m)
     change (starRingEnd ℂ) (∏ j, frameKernel (k j) V W) = _
     rw [map_prod]
     exact Finset.prod_congr rfl fun j _ => frame_hermitian _ (hp j) V W
-  obtain ⟨N,hN⟩ := cd _ _ (product_biform k hp) herm (product_change k) diag
+  obtain ⟨N,hN⟩ := hSquares _ _ (product_biform k hp) herm (product_change k) diag
     (product_strict emb k hk) (product_positive fs k hp hk)
   refine ⟨N, fun n hn => positive_of_squares _ (hN n hn) (fun u => u.val) _ ?_⟩
   intro u v

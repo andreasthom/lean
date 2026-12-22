@@ -4,7 +4,7 @@ public import Bergman.FrameBounds
 /-! §2.2. Maximal minors, Cauchy–Binet, and Hermitian symmetry. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Polynomial
 open scoped Matrix ComplexOrder
 variable {m : ℕ}

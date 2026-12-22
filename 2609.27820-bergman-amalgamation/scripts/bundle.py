@@ -18,7 +18,7 @@ assert set(src) == set((project / "Bergman").glob("*.lean"))
 assert set(deps) == set(vendor.rglob("*.lean"))
 imports = {}
 blocks = []
-for path in deps + [project / "CatlinDAngelo/Grassmannian.lean"] + src + [project / "Bergman.lean", project / "Audit.lean"]:
+for path in deps + [project / "Grassmannian/HermitianSquares.lean"] + src + [project / "Bergman.lean", project / "Audit.lean"]:
     body = []
     for line in path.read_text().splitlines():
         if line == "module" or (path.name == "Audit.lean" and line.startswith("import all ")):
@@ -29,7 +29,7 @@ for path in deps + [project / "CatlinDAngelo/Grassmannian.lean"] + src + [projec
             if name.startswith(("Mathlib.", "Lean.", "TauCeti.", "PaperLib.")):
                 imports[name] = None
             else:
-                assert name.startswith(("CatlinDAngelo.", "Bergman", "BanachProbability."))
+                assert name.startswith(("Grassmannian.", "Bergman", "BanachProbability."))
             continue
         body.append(line)
     content = "\n".join(body).strip()
@@ -49,7 +49,9 @@ import all PaperLib.RepresentationTheory.Compact.BochnerGodement.Pontryagin
 # Bergman's amalgamation problem over the circle
 
 Andreas Thom, arXiv:2609.27820v2. Lean and Mathlib v4.37.0.
-The imports require TauCeti and PaperLib as pinned in lake-manifest.json.
+The project pins TauCeti in lake-manifest.json and includes eight PaperLib modules
+from https://github.com/google-deepmind/formal-papers at
+c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823 (Apache-2.0).
 This conditional formalization follows Sections 2–5. See Bergman.paper_certificate
 for the single Catlin–D’Angelo hypothesis and the statements proved from it.
 Bergman.amalgamation isolates the proof of Theorem B for the dependency audit.

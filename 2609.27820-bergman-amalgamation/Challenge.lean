@@ -39,7 +39,7 @@ proof so that its only imports are from Mathlib.
 -/
 
 @[expose] public noncomputable section
-namespace CatlinDAngelo.Grassmannian
+namespace Grassmannian
 open Matrix InnerProductSpace Laplacian
 open scoped Matrix
 
@@ -114,7 +114,7 @@ def eventualHermitianSquares (m : ℕ) : Prop :=
     PositiveCurvature K →
     ∃ N : ℕ, ∀ n ≥ N, Squares (fun z w : Mat m => K (graphFrame z) (graphFrame w) ^ n)
 
-end CatlinDAngelo.Grassmannian
+end Grassmannian
 end
 
 @[expose] public noncomputable section
@@ -223,7 +223,7 @@ def TheoremB : Prop :=
 /-- Propositions C and A and Theorem B of arXiv:2609.27820v2, conditional
 on the Grassmannian case of the Catlin–D’Angelo theorem in every positive rank. -/
 theorem conditional_amalgamation
-    (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
+    (hSquares : ∀ m : ℕ, 0 < m → Grassmannian.eventualHermitianSquares m) :
     (∀ m : ℕ, 0 < m → PropositionC m) ∧ PropositionA.{u,v} ∧ TheoremB.{u} :=
   by sorry
 

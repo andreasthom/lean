@@ -128,8 +128,8 @@ lemma distinct_characters : Function.Injective (fun a : Part m => chi (schurMode
 
 lemma diagonal_character (a : Part m) (z : Fin m → Circle) :
     chi (schurModel a) (TauCeti.unitaryTorusHom (Fin m) z) =
-      evalSymm (fun i => (z i : ℂ)) ((macdonald m).basis a) := by
-  rw [weyl_diagonal, macdonald, integralBasis_apply]
+      evalSymm (fun i => (z i : ℂ)) ((schurBasis m).basis a) := by
+  rw [weyl_diagonal, schurBasis, integralBasis_apply]
   change _ = MvPolynomial.aeval (fun i => (z i : ℂ)) (TauCeti.symmetricDiagramSchurPoly m ℤ a.val).val
   rw [TauCeti.coe_symmetricDiagramSchurPoly,
     ← TauCeti.map_diagramSchurPoly (R := ℤ) (algebraMap ℤ ℂ), MvPolynomial.eval_map]
@@ -138,7 +138,7 @@ lemma diagonal_character (a : Part m) (z : Fin m → Circle) :
 /-- The diagonal polynomials determine the characters on all of U(m). -/
 lemma evaluate_on_torus (u : U m) :
     ∃ x : Fin m → ℂ, u.val.charpoly = (diagonal x).charpoly ∧
-      ∀ a : Part m, chi (schurModel a) u = evalSymm x ((macdonald m).basis a) := by
+      ∀ a : Part m, chi (schurModel a) u = evalSymm x ((schurBasis m).basis a) := by
   obtain ⟨z,hz⟩ := TauCeti.exists_isConj_unitaryTorusHom u
   obtain ⟨c,hc⟩ := isConj_iff.mp hz
   refine ⟨fun i => (z i : ℂ),?_,fun a => ?_⟩
@@ -150,7 +150,7 @@ lemma evaluate_on_torus (u : U m) :
 
 lemma character_coordinates {s l : ℕ} (k : Fin s → ℕ) (n : ℕ) (a : Fin l → Part m)
     (c : Fin l → ℤ) (h : ∀ x, evalSymm x (torusPolynomial m k n) =
-      ∑ i, (c i : ℂ) * evalSymm x ((macdonald m).basis (a i))) (u : U m) :
+      ∑ i, (c i : ℂ) * evalSymm x ((schurBasis m).basis (a i))) (u : U m) :
     Q k u ^ n = ∑ i, (c i : ℂ) * chi (schurModel (a i)) u := by
   obtain ⟨x,hx,hχ⟩ := evaluate_on_torus u
   rw [restrict_Q k n u x hx, h]

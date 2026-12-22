@@ -59,12 +59,12 @@ lemma reinsert_zero (m : ℕ) (k : Fin s → ℕ) {r} (b : Fin r → ℕ) (C n :
 lemma realize_expansion
     (k : Fin s → ℕ) (n : ℕ) (a : Fin l → Part m) (c : Fin l → ℕ)
     (h : ∀ x, evalSymm x (torusPolynomial m k n) =
-      ∑ i, (c i : ℂ) * evalSymm x ((macdonald m).basis (a i))) :
+      ∑ i, (c i : ℂ) * evalSymm x ((schurBasis m).basis (a i))) :
     SchurPositive m (binomials k ^ n) ∧ PolynomialCharacter m (binomials k ^ n) := by
   constructor
   · refine ⟨l, fun j => shifted (a j), c, fun j => (a j).val.strictAnti_betaNumber m, fun x => ?_⟩
     rw [← torus_eval, h, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i _ => by rw [mul_assoc, (macdonald m).alternants]
+    exact Finset.sum_congr rfl fun i _ => by rw [mul_assoc, (schurBasis m).alternants]
   · let d (b : Slots c) := (schurModel (a b.1)).dim
     let ρ : ∀ b : Slots c, U m →ₜ* U (d b) := fun b => matrices (schurModel (a b.1))
     refine ⟨_, directSum (d := d) ρ, polynomial_directSum (d := d) ρ
@@ -82,12 +82,12 @@ def PropositionC (m : ℕ) : Prop :=
     ∃ N : ℕ, ∀ n ≥ N, SchurPositive m (binomials k ^ n) ∧
       PolynomialCharacter m (binomials k ^ n)
 
-theorem propositionC (cd : CatlinDAngelo.Grassmannian.eventualHermitianSquares m) : PropositionC m := by
+theorem propositionC (hSquares : Grassmannian.eventualHermitianSquares m) : PropositionC m := by
   intro s k hk
   obtain ⟨r,b,C,_,hb,h1,hk'⟩ := omit_zero k hk
-  obtain ⟨N,hN⟩ := eventual_positive_type (pluckerEmbedding m) (FS.fubiniStudy m) cd b hb h1
+  obtain ⟨N,hN⟩ := eventual_positive_type (pluckerEmbedding m) (FS.fubiniStudy m) hSquares b hb h1
   refine ⟨N,fun n hn => ?_⟩
-  obtain ⟨l,a,c,ha,he⟩ := schur_coordinates (macdonald m) (torusPolynomial m b n)
+  obtain ⟨l,a,c,ha,he⟩ := schur_coordinates (schurBasis m) (torusPolynomial m b n)
   have hc := coefficients_nonnegative a ha c _ (character_coordinates b n a c he) (hN n hn)
   apply realize_expansion k n a (fun i => (C^n)^m * (c i).toNat)
   intro x

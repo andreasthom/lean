@@ -6,7 +6,7 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 /-! Coordinate notation for the Plücker embedding. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Polynomial
 open scoped Matrix ComplexOrder
 variable {m : ℕ}

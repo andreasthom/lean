@@ -63,7 +63,7 @@ theorem circleA (pos : ∀ m : ℕ, 0 < m → PropositionC m) :
 variable {G : Type} [Group G] [TopologicalSpace G]
 
 /-- §5. A single conjugation suffices when the circle target is U(D). -/
-theorem israelLie (T : Torus G) (rigid : Rigid G) (circ : LieBase.{u,v} Circle) :
+theorem lieBase_of_torus (T : Torus G) (rigid : Rigid G) (circ : LieBase.{u,v} Circle) :
     LieBase.{u,v} G := by
   intro E F _ _ _ _ A B _ _ _ _ _ _ _ _ _ _ _ _ i j hi hj
   obtain ⟨d,hd,a,b,ha,hb,h⟩ :=
@@ -74,7 +74,7 @@ theorem israelLie (T : Torus G) (rigid : Rigid G) (circ : LieBase.{u,v} Circle) 
 
 /-- §5. First form K over T. Then separate points of K and intertwine
 the two restricted representations in each coordinate. -/
-theorem israelCompact (T : Torus G) (rigid : Rigid G) (circ : AmalgamationBase.{u} Circle) :
+theorem amalgamationBase_of_torus (T : Torus G) (rigid : Rigid G) (circ : AmalgamationBase.{u} Circle) :
     AmalgamationBase.{u} G := by
   intro A B _ _ _ _ _ _ _ _ _ _ i j hi hj
   obtain ⟨K,_,_,_,_,_,a,b,ha,hb,h⟩ :=
@@ -109,11 +109,11 @@ def TheoremB : Prop :=
 theorem propositionA (c : ∀ m : ℕ, 0 < m → PropositionC m) :
     PropositionA.{u,v} := by
   have h := circleA.{u,v} c
-  exact ⟨h,israelLie suTorus (compact_rigidity SU2) h,israelLie soTorus (compact_rigidity SO3) h⟩
+  exact ⟨h,lieBase_of_torus suTorus (compact_rigidity SU2) h,lieBase_of_torus soTorus (compact_rigidity SO3) h⟩
 
 theorem theoremB (a : LieBase.{u,v} Circle) : TheoremB.{u} := by
   have h : AmalgamationBase.{u} Circle := circleB a
-  exact ⟨h,israelCompact suTorus (compact_rigidity SU2) h,
-    israelCompact soTorus (compact_rigidity SO3) h⟩
+  exact ⟨h,amalgamationBase_of_torus suTorus (compact_rigidity SU2) h,
+    amalgamationBase_of_torus soTorus (compact_rigidity SO3) h⟩
 
 end Bergman

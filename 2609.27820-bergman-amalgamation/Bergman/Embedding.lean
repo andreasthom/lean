@@ -5,7 +5,7 @@ public import TauCeti.LinearAlgebra.Projectivization.Plucker
 /-! §2.3. Apply the projective Plücker embedding to the rows of a frame. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Plucker
 open scoped Matrix ComplexOrder
 variable {m : ℕ}

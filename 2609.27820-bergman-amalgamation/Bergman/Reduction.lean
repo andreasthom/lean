@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 universe u v
 
 /-- The reduction from compact Lie groups to compact Hausdorff groups. -/
-def BergmanReduction : Prop := LieBase.{u,v} Circle → AmalgamationBase.{u} Circle
+def CircleReduction : Prop := LieBase.{u,v} Circle → AmalgamationBase.{u} Circle
 
 namespace Reduction
 
@@ -147,10 +147,10 @@ theorem unitary_case (h : LieBase.{u,v} Circle) : UnitaryCase := by
 end Reduction
 
 /-- Bergman's reduction for the circle. -/
-theorem bergman_reduction : BergmanReduction.{u,v} :=
+theorem compact_of_lie_circle : CircleReduction.{u,v} :=
   fun h => Reduction.product_amalgam (Reduction.unitary_case h)
 
 theorem circleB (h : LieBase.{u,v} Circle) : AmalgamationBase.{u} Circle :=
-  bergman_reduction h
+  compact_of_lie_circle h
 
 end Bergman

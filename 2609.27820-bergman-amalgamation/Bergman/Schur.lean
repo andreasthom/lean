@@ -60,7 +60,7 @@ def evalSymm (x : Fin m → ℂ) : SymmZ m →ₐ[ℤ] ℂ :=
 def shifted (a : Part m) (j : Fin m) := a.val.betaNumber m j
 
 /-- Macdonald I §3 (3.2), indexed by Young diagrams with at most m rows. -/
-structure Macdonald (m : ℕ) where
+structure SchurBasis (m : ℕ) where
   basis : Module.Basis (Part m) ℤ (SymmZ m)
   alternants : ∀ (a : Part m) x,
     evalSymm x (basis a) * alternant (delta m) x = alternant (shifted a) x
@@ -96,7 +96,7 @@ lemma eval_alternant (x : Fin m → ℂ) (e : Fin m → ℕ) :
   ext i j
   simp [AlgHom.mapMatrix_apply]
 
-def macdonald (m : ℕ) : Macdonald m where
+def schurBasis (m : ℕ) : SchurBasis m where
   basis := integralBasis m
   alternants a x := by
     rw [integralBasis_apply]
@@ -134,7 +134,7 @@ lemma restrict_Q (k : Fin s → ℕ) (n : ℕ) (u : U m) (x : Fin m → ℂ)
   rw [Finset.prod_comm]
 
 /-- Integral coordinates are obtained by applying the basis inverse. -/
-lemma schur_coordinates (S : Macdonald m) (P : SymmZ m) :
+lemma schur_coordinates (S : SchurBasis m) (P : SymmZ m) :
     ∃ (l : ℕ) (a : Fin l → Part m) (c : Fin l → ℤ), Function.Injective a ∧
       ∀ x, evalSymm x P = ∑ i, (c i : ℂ) * evalSymm x (S.basis (a i)) := by
   classical

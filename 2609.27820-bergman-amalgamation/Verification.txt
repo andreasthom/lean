@@ -1,24 +1,21 @@
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Build completed successfully (12388 jobs).
-def CatlinDAngelo.Grassmannian.eventualHermitianSquares : ℕ → Prop :=
+Build completed successfully (12387 jobs).
+def Grassmannian.eventualHermitianSquares : ℕ → Prop :=
 fun m =>
-  ∀ (d : ℕ) (K : CatlinDAngelo.Grassmannian.Kernel m),
-    CatlinDAngelo.Grassmannian.Biform d K →
-      (∀ (V W : CatlinDAngelo.Grassmannian.Frame m), star (K V W) = K W V) →
-        (∀ (E F : CatlinDAngelo.Grassmannian.Mat m) (V W : CatlinDAngelo.Grassmannian.Frame m),
-            K (CatlinDAngelo.Grassmannian.changeFrame E V) (CatlinDAngelo.Grassmannian.changeFrame F W) =
+  ∀ (d : ℕ) (K : Grassmannian.Kernel m),
+    Grassmannian.Biform d K →
+      (∀ (V W : Grassmannian.Frame m), star (K V W) = K W V) →
+        (∀ (E F : Grassmannian.Mat m) (V W : Grassmannian.Frame m),
+            K (Grassmannian.changeFrame E V) (Grassmannian.changeFrame F W) =
               (Matrix.det E * star (Matrix.det F)) ^ d * K V W) →
-          (∀ (V : CatlinDAngelo.Grassmannian.Frame m), CatlinDAngelo.Grassmannian.FullFrame V → 0 < (K V V).re) →
-            (∀ (V W : CatlinDAngelo.Grassmannian.Frame m),
-                CatlinDAngelo.Grassmannian.FullFrame V →
-                  CatlinDAngelo.Grassmannian.FullFrame W →
-                    ¬CatlinDAngelo.Grassmannian.SamePlane V W → ‖K V W‖ ^ 2 < (K V V).re * (K W W).re) →
-              CatlinDAngelo.Grassmannian.PositiveCurvature K →
+          (∀ (V : Grassmannian.Frame m), Grassmannian.FullFrame V → 0 < (K V V).re) →
+            (∀ (V W : Grassmannian.Frame m),
+                Grassmannian.FullFrame V →
+                  Grassmannian.FullFrame W → ¬Grassmannian.SamePlane V W → ‖K V W‖ ^ 2 < (K V V).re * (K W W).re) →
+              Grassmannian.PositiveCurvature K →
                 ∃ N,
-                  ∀ n ≥ N,
-                    CatlinDAngelo.Grassmannian.Squares fun z w =>
-                      K (CatlinDAngelo.Grassmannian.graphFrame z) (CatlinDAngelo.Grassmannian.graphFrame w) ^ n
-Bergman.propositionC {m : ℕ} (cd : CatlinDAngelo.Grassmannian.eventualHermitianSquares m) : PropositionC m
+                  ∀ n ≥ N, Grassmannian.Squares fun z w => K (Grassmannian.graphFrame z) (Grassmannian.graphFrame w) ^ n
+Bergman.propositionC {m : ℕ} (hSquares : Grassmannian.eventualHermitianSquares m) : PropositionC m
 Bergman.faithful_characters {s : ℕ} (pos : ∀ (m : ℕ), 0 < m → PropositionC m) (m : ℕ) (hm : 0 < m) (c : Fin s → ℤ)
   (hc : ∃ j, c j = 1) : ∃ N, ∀ n ≥ N, ∃ Φ, Function.Injective ⇑Φ ∧ ∀ (u : U m), tr (Φ u) = H c n u
 Bergman.restriction_theorem.{u} : RestrictionTheorem
@@ -29,11 +26,11 @@ Bergman.weight_one_lemma.{u, v} (E : Type v) [NormedAddCommGroup E] [NormedSpace
   [TopologicalSpace A] [ChartedSpace E A] [LieGroup (modelWithCornersSelf ℝ E) (↑⊤) A] [CompactSpace A] [T2Space A]
   (i : Circle →ₜ* A) (hi : Function.Injective ⇑i) : FaithfulSeed i
 Bergman.propositionA.{u, v} (c : ∀ (m : ℕ), 0 < m → PropositionC m) : PropositionA
-Bergman.bergman_reduction.{u, v} : BergmanReduction
+Bergman.compact_of_lie_circle.{u, v} : CircleReduction
 Bergman.theoremB.{u, v} (a : LieBase Circle) : TheoremB
-Bergman.paper_certificate.{u, v} (cd : ∀ (m : ℕ), 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
+Bergman.paper_certificate.{u, v} (hSquares : ∀ (m : ℕ), 0 < m → Grassmannian.eventualHermitianSquares m) :
   (∀ (m : ℕ), 0 < m → PropositionC m) ∧ PropositionA ∧ TheoremB
-def Bergman.BergmanReduction.{u, v} : Prop :=
+def Bergman.CircleReduction.{u, v} : Prop :=
 LieBase Circle → AmalgamationBase Circle
 def Bergman.PropositionC : ℕ → Prop :=
 fun m =>
@@ -57,13 +54,12 @@ fun G [Group G] [TopologicalSpace G] =>
     [IsTopologicalGroup A] [IsTopologicalGroup B] [CompactSpace A] [CompactSpace B] [T2Space A] [T2Space B]
     (i : G →ₜ* A) (j : G →ₜ* B), Function.Injective ⇑i → Function.Injective ⇑j → CompactAmalgam i j
 'Bergman.restriction_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Bergman.bergman_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bergman.compact_of_lie_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bergman.propositionC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bergman.amalgamation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bergman.paper_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked 106 proof dependencies and 110 axiom lists.
-Bergman.conditional_amalgamation.{u, v}
-  (cd : ∀ (m : ℕ), 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
+Bergman.conditional_amalgamation.{u, v} (hSquares : ∀ (m : ℕ), 0 < m → Grassmannian.eventualHermitianSquares m) :
   (∀ (m : ℕ), 0 < m → Bergman.PropositionC m) ∧ Bergman.PropositionA ∧ Bergman.TheoremB
 Bergman.conditional_amalgamation   [propext, Classical.choice, Quot.sound]
 ⚠ [6287/6289] Replayed Challenge

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 /-! §2.2. Products of sesquilinear forms in Plücker coordinates. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Plucker InnerProductSpace
 open scoped Matrix ComplexOrder InnerProductSpace
 variable {m : ℕ}

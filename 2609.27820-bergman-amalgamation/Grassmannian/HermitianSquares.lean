@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
@@ -14,8 +15,7 @@ public import Mathlib.Order.Hom.PowersetCard
 This module states the special case of the Catlin–D’Angelo theorem for products
 of diagonal forms in Plücker coordinates. The conclusion is restricted to the
 graph chart. We take `eventualHermitianSquares m` as an external literature result.
-This module states the special case used by the application. Its proof lies
-outside the scope of this project. The module declares no axiom.
+The module declares no axiom.
 
 Reference: D. W. Catlin and J. P. D’Angelo, *An isometric imbedding theorem for
 holomorphic bundles*, Math. Res. Lett. 6 (1999), Theorem 1, p. 44,
@@ -23,7 +23,7 @@ doi:10.4310/MRL.1999.v6.n1.a4. The auxiliary bundle is trivial.
 -/
 
 @[expose] public noncomputable section
-namespace CatlinDAngelo.Grassmannian
+namespace Grassmannian
 open Matrix InnerProductSpace Laplacian
 open scoped Matrix
 
@@ -98,4 +98,4 @@ def eventualHermitianSquares (m : ℕ) : Prop :=
     PositiveCurvature K →
     ∃ N : ℕ, ∀ n ≥ N, Squares (fun z w : Mat m => K (graphFrame z) (graphFrame w) ^ n)
 
-end CatlinDAngelo.Grassmannian
+end Grassmannian

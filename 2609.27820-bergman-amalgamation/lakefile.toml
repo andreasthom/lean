@@ -8,8 +8,8 @@ git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.37.0"
 
 [[lean_lib]]
-name = "CatlinDAngelo"
-roots = ["CatlinDAngelo.Grassmannian"]
+name = "Grassmannian"
+roots = ["Grassmannian.HermitianSquares"]
 
 [[lean_lib]]
 name = "Bergman"
@@ -24,10 +24,10 @@ name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
 rev = "v4.37.0"
 
-[[require]]
+[[lean_lib]]
 name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers"
-rev = "c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823"
+srcDir = "Vendor"
+globs = ["PaperLib.*"]
 
 [[lean_lib]]
 name = "Challenge"

@@ -11,8 +11,8 @@ universe u v
 /-- Propositions C and A and Theorem B of arXiv:2609.27820v2, conditional
 on the Grassmannian case of the Catlin–D’Angelo theorem in every positive rank. -/
 theorem conditional_amalgamation
-    (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
+    (hSquares : ∀ m : ℕ, 0 < m → Grassmannian.eventualHermitianSquares m) :
     (∀ m : ℕ, 0 < m → PropositionC m) ∧ PropositionA.{u,v} ∧ TheoremB.{u} :=
-  paper_certificate cd
+  paper_certificate hSquares
 
 end Bergman

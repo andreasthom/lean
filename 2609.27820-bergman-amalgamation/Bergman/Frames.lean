@@ -1,6 +1,6 @@
 module
 
-public import CatlinDAngelo.Grassmannian
+public import Grassmannian.HermitianSquares
 public import Bergman.Bounds
 public import Mathlib.Analysis.Matrix.PosDef
 
@@ -10,7 +10,7 @@ of roots. Each factor is −r times P − r⁻¹Q and the product of those
 scalars is 1. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Polynomial
 open scoped Matrix ComplexOrder
 

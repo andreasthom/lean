@@ -1,4 +1,4 @@
-name: Bergman Palomar preflight
+name: bergman-amalgamation Palomar preflight
 on:
   push:
     branches: [main]
@@ -13,11 +13,11 @@ permissions:
 
 jobs:
   palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: "3b141ab0924673aa660985e7c1b3ac51442e5663"
+      pipeline_commit: "44e9b92236abf993fa0e97c7d01046bd661a8d61"
       request_id: "preflight001"
       mode: full
       execution_profile: palomar-standard-v1

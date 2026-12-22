@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 Laplacian. We use its sign, so we keep the factor four throughout. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Filter Topology Set InnerProductSpace Laplacian
 open scoped Matrix ComplexOrder
 

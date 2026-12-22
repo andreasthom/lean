@@ -7,7 +7,7 @@ public import TauCeti.Analysis.InnerProductSpace.FubiniStudy
 /-! §2.3. Pull back the Fubini–Study form in the horizontal frame chart. -/
 @[expose] public noncomputable section
 namespace Bergman
-open CatlinDAngelo.Grassmannian hiding Mat
+open Grassmannian hiding Mat
 open Matrix Polynomial Filter Topology InnerProductSpace Laplacian
 open scoped Matrix ComplexOrder InnerProductSpace
 variable {m : ℕ}

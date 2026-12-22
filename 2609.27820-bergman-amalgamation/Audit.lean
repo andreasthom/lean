@@ -41,24 +41,24 @@ import Lean.Util.CollectAxioms
 Proposition C as an unused conjunct would fail this check. -/
 open Bergman
 
-#print CatlinDAngelo.Grassmannian.eventualHermitianSquares
+#print Grassmannian.eventualHermitianSquares
 #check propositionC
 #check faithful_characters
 #check restriction_theorem
 #print RestrictionTheorem
 #check weight_one_lemma
 #check propositionA
-#check bergman_reduction
+#check compact_of_lie_circle
 #check theoremB
 #check paper_certificate
-#print BergmanReduction
+#print CircleReduction
 #print PropositionC
 #print PropositionA
 #print TheoremB
 #print LieBase
 #print AmalgamationBase
 #print axioms Bergman.restriction_theorem
-#print axioms Bergman.bergman_reduction
+#print axioms Bergman.compact_of_lie_circle
 #print axioms Bergman.propositionC
 #print axioms Bergman.amalgamation
 #print axioms Bergman.paper_certificate
@@ -83,7 +83,7 @@ run_cmd do
     ``TauCeti.isPositiveType_iff_characterFourierCoeff_of_isClassFunction,
     ``ContRepresentation.orthonormal_characterLp]
   let required := libraries ++ [
-    ``pluckerEmbedding, ``FS.deriv_norm, ``FS.polarized, ``FS.pullback, ``FS.fubiniStudy, ``macdonald,
+    ``pluckerEmbedding, ``FS.deriv_norm, ``FS.polarized, ``FS.pullback, ``FS.fubiniStudy, ``schurBasis,
     ``independent_schurZ, ``span_schurZ, ``unitary_model, ``weyl_model, ``polynomial_model,
     ``distinct_characters, ``diagonal_character, ``evaluate_on_torus,
     ``orthog, ``positive_type, ``in_skeleton,
@@ -99,14 +99,14 @@ run_cmd do
     ``qc, ``det_bound, ``faithful_of_trace, ``realize_H, ``faithful_characters,
     ``compact_lie_detect, ``Reduction.augment, ``Reduction.separators, ``Reduction.product_amalgam,
     ``Reduction.liftLie, ``Reduction.lie_case, ``Reduction.unitary_atlas, ``Reduction.unitary_case,
-    ``bergman_reduction,
+    ``compact_of_lie_circle,
     ``dualRep, ``tensorRep, ``occurs_zero, ``occurs_neg, ``occurs_add, ``occurring,
     ``detects_circle, ``generator_one, ``restriction_one, ``restriction_theorem,
     ``compact_lie_linear, ``add_weight_one, ``weight_one_lemma,
     ``restrict_H, ``common_swap, ``circle_splits, ``match_multiplicities,
     ``circle_rigidity, ``circleA, ``circleB, ``suTorus, ``soTorus,
     ``agree_on_torus, ``compact_rigidity, ``peter_weyl, ``assemble,
-    ``israelCompact, ``theoremB]
+    ``amalgamationBase_of_torus, ``theoremB]
   let mut seen : NameSet := {}
   let mut todo : List Name := [``Bergman.amalgamation]
   repeat
@@ -123,10 +123,10 @@ run_cmd do
   for t in required do
     unless seen.contains t do
       throwError "The proof of Theorem B does not reach {t}"
-  for t in [``israelLie, ``propositionA] do
+  for t in [``lieBase_of_torus, ``propositionA] do
     if seen.contains t then
       throwError "Unexpected dependence of the compact proof on {t}"
-  for t in [``Bergman.amalgamation, ``paper_certificate, ``israelLie, ``propositionA] ++ required do
+  for t in [``Bergman.amalgamation, ``paper_certificate, ``lieBase_of_torus, ``propositionA] ++ required do
     let deps ← collectAxioms t
     for ax in deps do
       unless allowed.contains ax do

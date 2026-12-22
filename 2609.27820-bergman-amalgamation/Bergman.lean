@@ -9,20 +9,20 @@ It is assumed as a published result. Its proof lies outside this project. -/
 namespace Bergman
 universe u v
 
-variable (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m)
+variable (hSquares : ∀ m : ℕ, 0 < m → Grassmannian.eventualHermitianSquares m)
 
-include cd
+include hSquares
 
 /-- Propositions C and A and Theorem B. -/
 theorem paper_certificate :
     (∀ m : ℕ, 0 < m → PropositionC m) ∧ PropositionA.{u,v} ∧ TheoremB.{u} := by
   have c (m : ℕ) (hm : 0 < m) : PropositionC m :=
-    propositionC (cd m hm)
+    propositionC (hSquares m hm)
   have a : PropositionA.{u,v} := propositionA c
   exact ⟨c, a, theoremB a.1⟩
 
 /-- Theorem B on its own, for auditing its proof dependencies. -/
 theorem amalgamation : TheoremB.{u} :=
-  theoremB (circleA.{u,0} (fun m hm => propositionC (cd m hm)))
+  theoremB (circleA.{u,0} (fun m hm => propositionC (hSquares m hm)))
 
 end Bergman
