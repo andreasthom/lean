@@ -97,8 +97,12 @@ def data : Regular S.graph (Fintype.card S.I) where
   star x := Finset.univ.image (fun i : S.I => (x,i))
   mem x e := by
     change (e : Γ × S.I) ∈ Finset.univ.image (fun i : S.I => (x,i)) ↔ e.1 = x
-    rcases e with ⟨y,i⟩
-    simp [eq_comm]
+    constructor
+    · intro h
+      obtain ⟨i, _, hi⟩ := Finset.mem_image.mp h
+      exact congrArg Prod.fst hi.symm
+    · intro h
+      exact Finset.mem_image.mpr ⟨e.2, Finset.mem_univ _, Prod.ext h.symm rfl⟩
   card x := Finset.card_image_of_injective _ (fun _ _ h => congrArg Prod.snd h)
 /-- Spectral radius at the identity. -/
 def rho : ℝ := S.data.radius (1 : Γ)
