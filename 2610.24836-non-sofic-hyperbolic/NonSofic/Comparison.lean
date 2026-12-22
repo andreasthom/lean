@@ -1,7 +1,7 @@
 module
 public import NonSofic.TriangleGeometry
-public import PaperLib.Geometry.Metric.CATNegOne
-public import PaperLib.Geometry.Metric.HopfRinow
+public import NonSofic.PaperLib.Geometry.Metric.CATNegOne
+public import NonSofic.PaperLib.Geometry.Metric.HopfRinow
 public import TauCeti.Topology.MetricSpace.CATZero.Circumcenter
 
 @[expose] public noncomputable section

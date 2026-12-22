@@ -1,6 +1,8 @@
 module
 public import NonSofic.Orbit
 public import NonSofic.Girth
+public import NonSofic.Metric.Global
+public import NonSofic.Cells.Presentation
 
 @[expose] public noncomputable section
 namespace NonSofic
@@ -108,10 +110,12 @@ theorem angle_test : AngleTest complex := by
 
 theorem example_group (geo : TriangleGeometry) :
     Realized complex ∧ TorsionFree G ∧ Hyperbolic G ∧ ¬ Sofic G := by
-  obtain ⟨X,m,C,hC,hk,hp,hl,he,ha⟩ := geo.links complex faces_exist angle_test
-  obtain ⟨B⟩ := geo.cover complex C hC hk hp hl he
+  obtain ⟨X,m,C,hC,hl,ha⟩ := geo.links complex faces_exist angle_test
+  have hk := C.compact hC.2
+  have hp := C.connected hC.2
+  have he := C.presentation hC hl
+  obtain ⟨B,hcat⟩ := metric_cover C.v hl he.choose
   have hproper := cover_proper B
-  have hcat := geo.globalCAT B.length B.cat
   have : Nonempty B.Y := ⟨(B.onto C.v).choose⟩
   have := midpoint_comparison hcat
   refine ⟨⟨faces_exist,X,m,C,hC,hk,hp,hl,he,B,hproper,hcat,

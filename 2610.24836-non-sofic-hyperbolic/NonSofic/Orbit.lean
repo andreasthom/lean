@@ -1,6 +1,6 @@
 module
 public import NonSofic.Comparison
-public import PaperLib.Topology.GeodesicQuasiIsometry
+public import NonSofic.PaperLib.Topology.GeodesicQuasiIsometry
 
 @[expose] public noncomputable section
 namespace NonSofic

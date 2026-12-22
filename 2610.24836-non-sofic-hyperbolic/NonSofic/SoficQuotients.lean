@@ -1,6 +1,6 @@
 module
 public import NonSofic.TriangleGeometry
-public import PaperLib.GroupTheory.Sofic.Permanence
+public import NonSofic.PaperLib.GroupTheory.Sofic.Permanence
 
 @[expose] public noncomputable section
 namespace NonSofic

@@ -8,9 +8,22 @@ https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lea
 The extracts use Lean modules, import Mathlib directly, and adapt the rank
 and row-span identities to Mathlib 4.37.0. No upstream model is assumed.
 
-Mathlib is an external Apache-2.0 dependency.
+NonSofic/OpenAI includes excerpts from OpenAI,
+"A hyperbolic group with no geometric CAT(0) action", Apache License 2.0.
+https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Geometry/HyperbolicGroups/
+The files list their original modules. Imports, namespaces and proofs
+have been adapted for this project and Lean 4.37.0.
+
+NonSofic/PaperLib includes files and excerpts from Google DeepMind,
+PaperLib, Apache License 2.0. Paths relative to PaperLib are preserved.
+Some modules have reduced imports and selected declarations.
+NonSofic/Metric/Global.lean adapts the maximum argument from
+https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/Geometry/Metric/CATNegOne.lean#L534-L575
+https://github.com/google-deepmind/formal-papers/tree/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/
+NonSofic/Cells/Injective.lean follows the classifying space argument from
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/AlgebraicTopology/ClassifyingSpace/PresentationComplex.lean#L218
+
+Mathlib and Tau Ceti are external Apache-2.0 dependencies.
 https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a
-The solution imports PaperLib (Google DeepMind) and Tau Ceti, both Apache-2.0.
-https://github.com/google-deepmind/formal-papers/tree/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823
 https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
 The manifest records all transitive dependencies. Each retains its own licence.

@@ -22,6 +22,22 @@ import all NonSofic.Rank
 import all NonSofic.Sofic
 import all NonSofic.Upper
 import all NonSofic.Walks
+import all NonSofic.Metric.Global
+import all NonSofic.Metric.Intrinsic
+import all NonSofic.Metric.Lift
+import all NonSofic.Metric.Local
+import all NonSofic.Metric.Patch
+import all NonSofic.OpenAI.Comparison
+import all NonSofic.OpenAI.Cover
+import all NonSofic.OpenAI.Development
+import all NonSofic.OpenAI.Length
+import all NonSofic.OpenAI.Segments
+import all NonSofic.Cells.Charts
+import all NonSofic.Cells.Fill
+import all NonSofic.Cells.Injective
+import all NonSofic.Cells.Loops
+import all NonSofic.Cells.Presentation
+import all NonSofic.Cells.Section
 import Lean.Util.CollectAxioms
 
 open NonSofic OAI.Release075
@@ -34,6 +50,9 @@ open NonSofic OAI.Release075
 #print axioms NonSofic.obstruction
 #print axioms NonSofic.example_group
 #print axioms NonSofic.not_sofic
+#print axioms NonSofic.universal_cover
+#print axioms NonSofic.metric_cover
+#print axioms NonSofic.Diagram.Charts.presentation
 
 open Lean in
 run_cmd do
@@ -44,13 +63,28 @@ run_cmd do
       ``four_edges, ``not_null, ``lift_local, ``angle_test, ``links, ``immersion,
       ``corner_L, ``corner_R, ``corner_A, ``corner_O, ``Girth.ten, ``prefix_error, ``quantitative,
       ``sum_degree, ``obstruction]),
-    (``example_group, [``cover_proper, ``midpoint_comparison, ``no_closed_local, ``finite_order_fixed,
+    (``example_group, [``Diagram.Charts.compact, ``Diagram.Charts.connected, ``Diagram.Charts.presentation,
+      ``metric_cover, ``cover_proper, ``midpoint_comparison, ``no_closed_local, ``finite_order_fixed,
       ``TauCeti.IsLengthSpace.properSpace_of_locallyCompactSpace,
       ``TauCeti.IsCATZeroSpace.contractibleSpace, ``TauCeti.exists_forall_smul_eq_of_isBounded_orbit,
       ``Metric.IsCATNegOneSpace.toIsCATZeroSpace, ``Metric.IsCATNegOneSpace.isGromovHyperbolic,
       ``orbit_embedding, ``orbit_hyperbolic, ``Group.IsFiniteSymmGenSet.isRoughlyGeodesic,
       ``Metric.IsQuasiIsometricEmbedding.isGromovHyperbolic_of_isRoughlyGeodesic,
       ``Metric.isGromovHyperbolicWith_iff_four_point]),
+    (``metric_cover, [``covering_development, ``Intrinsic.base_geodesic, ``Intrinsic.base_uniform,
+      ``OAI.HyperbolicObstruction.LocalGeodesic.deckPiOneEquiv,
+      ``OAI.HyperbolicObstruction.LocalGeodesic.deckGeometricAction,
+      ``OAI.HyperbolicObstruction.LocalGeodesic.developed_catZero,
+      ``Patch.global_comparison, ``Patch.grow, ``Patch.short_compare, ``Patch.glue]),
+    (``Diagram.Charts.presentation, [``Diagram.Charts.hom_injective, ``Diagram.Charts.hom_surjective,
+      ``Diagram.Charts.hom_pair, ``Diagram.Charts.rel, ``Diagram.Charts.glue, ``Diagram.fill,
+      ``Diagram.Charts.section_of_fixed, ``Diagram.lift_face, ``Diagram.path_triangle,
+      ``TauCeti.classifyingSpaceFundamentalGroupMulEquiv,
+      ``TauCeti.UniversalCover.range_mapOfEq_subgroupQuotientProj,
+      ``TauCeti.UniversalCover.isCoveringMap_subgroupQuotientProj,
+      ``IsCoveringMap.monodromy_eq_self_iff_mem_range,
+      ``TauCeti.locallyPathConnectedSpace_and_semilocallySimplyConnectedSpace_iff_exists_universalCover,
+      ``TauCeti.IsLengthSpace.locallyPathConnectedSpace]),
     (``Girth.regular, [``Girth.labelsAt, ``Girth.pointsOn]),
     (``Girth.ten, [``Girth.from_point, ``Girth.four, ``Girth.six, ``Girth.eight, ``Girth.step]),
     (``obstruction, [``sum_lower, ``sum_upper, ``budget, ``tensor, ``certificate, ``full_line,

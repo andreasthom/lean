@@ -4,10 +4,11 @@ project:
   description: >-
     Sandhu and Thom (arXiv:2610.24836v1) construct a finite locally CAT(−1)
     triangle complex with torsion-free, word-hyperbolic, non-sofic fundamental group.
-    Lean proves the girth bound for D(5,q) over every field and the permutation
-    obstruction. Theorem A assumes the metric realization, cellular presentation,
-    link criterion and universal cover with deck action of §4, and metric
-    Cartan–Hadamard (Bridson–Haefliger I.7, II.5.2, II.5.6 and II.4.1).
+    Lean proves the girth bound for D(5,q) over every field, the permutation
+    obstruction, the cellular presentation and the global CAT(−1) comparison
+    on the universal cover. Theorem A assumes metric realization, local CAT(−1)
+    and the angle test for local geodesics in §4 (Bridson–Haefliger I.7,
+    II.5.2 and II.5.6).
     Corollary B adds Kapovich–Wise 3.4. The cubulation consequence assumes
     residual finiteness from Agol 1.1 and Haglund–Wise 4.4.
     OpenAI Codex provided substantial AI assistance.
@@ -26,6 +27,11 @@ sources:
     id: "https://github.com/openai/math/blob/main/preprints/a-torsion-free-hyperbolic-group-that-is-not-residually-finite-September-23-2026/paper.pdf"
     relationship: background
     location: "Family 252, §§2.3–2.5"
+  - title: "A hyperbolic group with no geometric CAT(0) action"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-hyperbolic-group-with-no-geometric-CAT0-action-September-25-2026/paper.pdf"
+    relationship: background
+    location: "Development of local geodesics and the geometric action on the universal cover"
   - title: "A new series of dense graphs of high girth"
     authors: ["F. Lazebnik", "V. A. Ustimenko", "A. J. Woldar"]
     id: "Bull. Amer. Math. Soc. 32 (1995), 73–79"
@@ -40,7 +46,7 @@ sources:
     authors: ["Martin R. Bridson", "André Haefliger"]
     id: "https://doi.org/10.1007/978-3-662-12494-9"
     relationship: other
-    note: "Geometric inputs to Proposition 4.2 and Lemma 4.3. The exact specialization, including the cellular and covering-space identifications, is in TriangleGeometry.lean."
+    note: "Geometric inputs to Proposition 4.2 and Lemma 4.3. The link criterion and local angle test are specialized in TriangleGeometry.lean."
   - title: "The equivalence of some residual properties of word-hyperbolic groups"
     authors: ["Ilya Kapovich", "Daniel T. Wise"]
     id: "J. Algebra 223 (2000), 562–583"
@@ -65,12 +71,15 @@ related_formalizations:
   - id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean"
     relationship: builds-on
     note: "Selected Apache-2.0 results on minors, ranks, block matrices and grid interpolation ported to Lean 4.37.0."
+  - id: "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Geometry/HyperbolicGroups"
+    relationship: builds-on
+    note: "OpenAI, Apache-2.0. Selected proofs on segments, uniform local CAT(0), development of local geodesics, the deck group and its action ported to Lean 4.37.0."
   - id: "https://github.com/google-deepmind/formal-papers/tree/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib"
     relationship: builds-on
-    note: "Google DeepMind, PaperLib. Imported results on sofic groups, Hopf–Rinow, curvature comparison and Gromov hyperbolicity."
+    note: "Google DeepMind, PaperLib. Selected local sources on sofic groups, Hopf–Rinow, curvature comparison and Gromov hyperbolicity."
   - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Topology/MetricSpace/CATZero/Circumcenter.lean#L158"
     relationship: builds-on
-    note: "Tau Ceti project. Imported TauCeti.exists_forall_smul_eq_of_isBounded_orbit."
+    note: "Tau Ceti project. Imported results on classifying spaces, subgroup covers and monodromy, as well as TauCeti.exists_forall_smul_eq_of_isBounded_orbit."
 classification:
   arxiv: ["math.GR"]
   msc2020: ["20F67", "20E26", "20F65", "05C38", "15A03"]

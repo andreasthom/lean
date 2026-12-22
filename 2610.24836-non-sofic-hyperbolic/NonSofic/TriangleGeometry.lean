@@ -113,23 +113,12 @@ def AngleTest (D : Diagram) :=
   0 < π/2 ∧ 0 < π/5 ∧ π/2 + π/5 + π/5 < π ∧
   Angular D.l D.b (π/2) ∧ Angular D.a D.l (π/5) ∧ Angular D.a D.b (π/5)
 
-/-- The metric inputs of §4, specialized to finite three-vertex complexes.
-The first two fields include the usual cell presentation and deck action
-identifications. None of the hypotheses mention marked lines or permutations. -/
+/-- Realization and link criterion for the three-vertex complexes of §4.
+The open cells partition the realization. The local geodesic test uses angular distance. -/
 structure TriangleGeometry : Prop where
   /-- I.7 and II.5.2, II.5.6. Angles are π/2,π/5,π/5. -/
   links : ∀ D : Diagram, Nonempty D.T → AngleTest D →
     ∃ (X : Type) (_ : MetricSpace X) (C : D.Charts X),
-      Function.Bijective C.assemble ∧ CompactSpace X ∧ PathConnectedSpace X ∧
-      LocalCAT X ∧ C.Presentation ∧ C.Angles
-  /-- Lifted finite-shape length metric and deck transformations, I.7.13. -/
-  cover : ∀ (D : Diagram) {X : Type} [MetricSpace X] (C : D.Charts X),
-    Function.Bijective C.assemble → CompactSpace X → PathConnectedSpace X →
-    LocalCAT X → C.Presentation → Nonempty (Lifted D.GroupOf X)
-  /-- Metric Cartan–Hadamard, II.4.1. -/
-  globalCAT : ∀ {Y : Type} [MetricSpace Y] [ProperSpace Y] [SimplyConnectedSpace Y],
-    (∀ x y : Y, ∀ ε : ℝ, 0 < ε →
-      ∃ z, dist x z ≤ dist x y / 2 + ε ∧ dist z y ≤ dist x y / 2 + ε) →
-    LocalCAT Y → CATon (Set.univ : Set Y)
+      Function.Bijective C.assemble ∧ LocalCAT X ∧ C.Angles
 
 end NonSofic

@@ -5,7 +5,8 @@ Lean formalization by Andreas Thom with substantial assistance from OpenAI Codex
 
 Run `./verify.sh` with Lean 4.37.0, Git and Python 3. On a fresh checkout,
 `lake exe cache get` can populate Mathlib's cache. The manifest pins Mathlib,
-PaperLib, TauCeti and their dependencies. See [Challenge](Challenge.lean), [Solution](Solution.lean)
+TauCeti and their dependencies. The [PaperLib](NonSofic/PaperLib) and
+[OpenAI](NonSofic/OpenAI) sources are included at the revisions in [NOTICE](NOTICE). See [Challenge](Challenge.lean), [Solution](Solution.lean)
 and the [local checks](Verification.txt).
 
 ## Proof guide
@@ -18,6 +19,8 @@ and the [local checks](Verification.txt).
 | Lemmas 3.2–3.4 | `OAI.Release075.rank_reduction_half`, `fourWalks`, `lower_fraction`, `lower`, `rank_change`, `factor`, `upper` |
 | Theorem 3.1 | `tensor`, `budget`, `obstruction` |
 | Lemma 4.1 | `Girth.ten`, `immersion`, `links`, `angle_test` |
+| §3 and §4, cellular presentation | `Diagram.Charts.compact`, `connected`, `hom_injective`, `hom_surjective`, `presentation` |
+| Proposition 4.2, universal cover | `covering_development`, `Patch.global_comparison`, `metric_cover` |
 | Proposition 4.2 and Lemma 4.3 | `cover_proper`, `midpoint_comparison`, `orbit_hyperbolic`, `torsion`, `example_group`, `not_null`, `four_edges`, `rectangles` |
 | §5 and §1 | `prefix_error`, `quantitative`, `not_sofic`, `theoremA`, `corollaryB`, `no_cubulation` |
 
@@ -35,12 +38,31 @@ values outside J. The chosen bijection at each point is independent.
 The sofic maps are extended off their finite domain. The proof uses
 ε = 10⁻³⁷ and the paper's 3ε and 6ε bounds.
 
-The local ports from OpenAI retain the namespace `OAI.Release075`. Key proofs include
+The rank and interpolation proofs from OpenAI retain the namespace `OAI.Release075`. Key proofs include
 [rank_reduction_half](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean#L201),
 [trace_sq_le_rank_mul_trace_sq](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean#L236),
 [sum_rank_le_rank_diagonalBlocks](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean#L464),
 [weightedMatrix_rank_le](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean#L501),
 [polygon_weight_line_sum](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean#L668).
+
+## Geometry of the cover
+
+[Presentation](NonSofic/Cells/Presentation.lean) uses the tree joining O to V
+and W. Path order corresponds to the opposite fundamental group at V.
+For injectivity we map to the [classifying space][bg] of the presented group,
+following [Tau Ceti’s one-vertex argument][pc]. For surjectivity we take the
+[cover][exist] associated to the [image subgroup][range]. The edge loops
+[fix the chosen sheet][mono]. Their lifts extend to the triangles and
+[glue to a section](NonSofic/Cells/Section.lean).
+
+[Short chains](NonSofic/Metric/Intrinsic.lean) give a geodesic metric with the
+original topology and the same small distances. [Lift](NonSofic/Metric/Lift.lean)
+uses OpenAI’s [deckPiOneEquiv][deck], [deckGeometricAction][action] and
+[developed_catZero][zero] on the space of based local geodesics.
+[Patch](NonSofic/Metric/Patch.lean) glues short hyperbolic comparison
+inequalities. [Global](NonSofic/Metric/Global.lean) uses CAT(0) convexity
+and a [maximum argument][max] to extend the radius of comparison from R to
+3R/2. Iteration proves CAT(−1) on this cover.
 
 ## Imported results
 
@@ -53,8 +75,8 @@ finite word metric. [SoficQuotients](NonSofic/SoficQuotients.lean)
 identifies the paper's definition with `Group.IsSofic` by adjoining all
 pairwise products to the test set.
 
-The solution imports these proofs from Google DeepMind's PaperLib and the
-Tau Ceti project, both under Apache-2.0.
+The proofs below come from Google DeepMind's PaperLib and the Tau Ceti
+project, both under Apache-2.0.
 
 * [Group.isSofic_of_forall_ne_one_exists_monoidHom][sep] and
   [Group.isSofic_of_residuallyFinite][rf]
@@ -68,13 +90,12 @@ Tau Ceti project, both under Apache-2.0.
 
 ## External inputs
 
-* [TriangleGeometry](NonSofic/TriangleGeometry.lean) has three fields.
-  The first assumes metric realization, subdivision and the link criterion,
-  the cellular presentation and the local geodesic test. The second assumes
-  the universal cover with lifted metric and deck action. These two fields
-  include identifications from §4. The third is metric Cartan–Hadamard
-  (Bridson–Haefliger II.4.1). Path-order multiplication uses the opposite
-  fundamental group at V.
+* Theorem A assumes [TriangleGeometry.links](NonSofic/TriangleGeometry.lean).
+  For finite diagrams with angles π/2, π/5, π/5 satisfying the link bounds,
+  it supplies a metric realization by the prescribed cells, local CAT(−1)
+  and the local geodesic test for the four indicated turns. This is the
+  specialization of Bridson–Haefliger I.7, II.5.2 and II.5.6 used in §4.
+  The angular bounds for the diagram in the paper are proved in Lean.
 * [Corollary B](Solution.lean) adds the torsion-free case of Kapovich–Wise
   3.4 for sofic groups. The subgroup condition is proved by restriction.
 * [Non-cubulation](NonSofic/Cubulation.lean) assumes the residual finiteness
@@ -92,3 +113,12 @@ for reused code. [Apache-2.0](../LICENSE).
 [hyp]: https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/Geometry/Metric/CATNegOne.lean#L868
 [rough]: https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/Topology/GeodesicQuasiIsometry.lean#L748
 [qi]: https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/GroupTheory/GeometricGroupTheory/RoughlyGeodesic.lean#L679
+[bg]: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/AlgebraicTopology/ClassifyingSpace/EilenbergMacLane.lean#L67
+[pc]: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/AlgebraicTopology/ClassifyingSpace/PresentationComplex.lean#L218
+[exist]: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/AlgebraicTopology/UniversalCover/Classification/Existence.lean#L66
+[range]: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/AlgebraicTopology/UniversalCover/Classification/RecoveredSubgroup.lean#L207
+[mono]: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Topology/Homotopy/Monodromy/Basic.lean#L131
+[deck]: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Geometry/HyperbolicGroups/DevelopmentDeck.lean#L99
+[action]: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Geometry/HyperbolicGroups/DevelopmentGeometricAction.lean#L28
+[zero]: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Geometry/HyperbolicGroups/LocalGeodesic.lean#L17
+[max]: https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/Geometry/Metric/CATNegOne.lean#L534-L575

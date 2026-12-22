@@ -1,10 +1,10 @@
 Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-⚠ [20478/20482] Replayed Challenge
-warning: Challenge.lean:265:8: declaration uses `sorry`
-warning: Challenge.lean:270:8: declaration uses `sorry`
-warning: Challenge.lean:275:8: declaration uses `sorry`
-warning: Challenge.lean:298:8: declaration uses `sorry`
-Build completed successfully (20482 jobs).
+⚠ [18891/18918] Built Challenge (6.2s)
+warning: Challenge.lean:254:8: declaration uses `sorry`
+warning: Challenge.lean:259:8: declaration uses `sorry`
+warning: Challenge.lean:264:8: declaration uses `sorry`
+warning: Challenge.lean:287:8: declaration uses `sorry`
+Build completed successfully (18918 jobs).
 'NonSofic.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonSofic.corollaryB' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonSofic.no_cubulation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,8 +13,13 @@ Build completed successfully (20482 jobs).
 'NonSofic.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonSofic.example_group' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NonSofic.not_sofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonSofic.universal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonSofic.metric_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonSofic.Diagram.Charts.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 NonSofic.theoremA reaches all 20 required declarations.
-NonSofic.example_group reaches all 14 required declarations.
+NonSofic.example_group reaches all 18 required declarations.
+NonSofic.metric_cover reaches all 10 required declarations.
+NonSofic.Diagram.Charts.presentation reaches all 15 required declarations.
 NonSofic.Girth.regular reaches all 2 required declarations.
 NonSofic.Girth.ten reaches all 5 required declarations.
 NonSofic.obstruction reaches all 25 required declarations.
@@ -23,6 +28,6 @@ NonSofic.no_cubulation reaches all 3 required declarations.
 NonSofic.counts reaches all 5 required declarations.
 NonSofic.rank_H reaches all 1 required declarations.
 NonSofic.q_prime reaches all 1 required declarations.
-Axiom check passed for 88 declarations.
-Verified 11 package revisions and the Mathlib toolchain.
+Axiom check passed for 117 declarations.
+Verified 10 package revisions and the Mathlib toolchain.
 Matching output for 48 declarations and 4 theorem types.
