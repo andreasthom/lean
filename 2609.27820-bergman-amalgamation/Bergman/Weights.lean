@@ -99,7 +99,7 @@ def occurring : AddSubgroup ℤ where
   add_mem' := occurs_add i
   neg_mem' := occurs_neg i
 
-/-- The annihilator of a separating list of characters is trivial. -/
+/-- The annihilator of the subgroup of occurring weights is trivial. -/
 lemma detects_circle (hi : Injective i) (pw : PointSeparation A)
     (z : Circle) (hz : ∀ a ∈ occurring i, (z : ℂ)^a = 1) : z = 1 := by
   by_contra he
@@ -147,7 +147,7 @@ lemma generator_one (S : AddSubgroup ℤ)
       (Int.mem_zmultiples_iff.mpr (Int.dvd_natAbs.mpr (dvd_refl _)))
   simpa [hn1] using hnS
 
-/-- The subgroup of occurring weights is all of ℤ. -/
+/-- In particular the weight 1 occurs in a representation of the ambient group. -/
 theorem restriction_one (hi : Injective i)
     (pw : PointSeparation A) : Nonempty (Seed i) := by
   have h : Occurs i 1 := generator_one (occurring i) (detects_circle i hi pw)

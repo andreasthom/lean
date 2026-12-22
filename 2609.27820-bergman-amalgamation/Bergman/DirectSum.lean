@@ -65,15 +65,4 @@ lemma directSum_diag (ρ : ∀ i, A →ₜ* U (d i)) (x : A)
   simp_rw [h, blockDiagonal'_diagonal, reindex_apply, submatrix_diagonal_equiv]
   rfl
 
-/-- Natural multiplicities give a genuine continuous unitary representation. -/
-theorem sum_characters (ρ : ∀ i, A →ₜ* U (d i)) (c : I → ℕ) :
-    ∃ D : ℕ, ∃ π : A →ₜ* U D, ∀ x, tr (π x) = ∑ i, (c i : ℂ) * tr (ρ i x) := by
-  let fam : ∀ a : Slots c, A →ₜ* U (d a.1) := fun a => ρ a.1
-  refine ⟨_, directSum (d := fun a : Slots c => d a.1) fam, fun x => ?_⟩
-  rw [directSum_trace, Fintype.sum_sigma]
-  apply Finset.sum_congr rfl
-  intro i _
-  change (∑ _ : Fin (c i), tr (ρ i x)) = _
-  simp [nsmul_eq_mul]
-
 end Bergman

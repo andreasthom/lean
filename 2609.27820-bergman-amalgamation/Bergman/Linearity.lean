@@ -1,6 +1,6 @@
 module
 
-public import Bergman.Reduction
+public import Bergman.Setup
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
@@ -86,36 +86,41 @@ lemma local_growth :
 end Lie
 
 set_option maxHeartbeats 800000 in
-/-- Finitely many representations cut the common kernel down to a chart.
+/-- For a compact Lie subgroup G of A, finitely many Peter–Weyl representations
+of A cut their common kernel on G down to a chart.
 At a maximum of the chart radius, strict growth under squaring rules out
 a nontrivial kernel. -/
-theorem compact_lie_linear (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem compact_lie_detect (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (G : Type u) [Group G] [TopologicalSpace G] [ChartedSpace E G]
-    [LieGroup 𝓘(ℝ,E) ∞ G] [CompactSpace G] [T2Space G] : UnitaryLinear G := by
+    [LieGroup 𝓘(ℝ,E) ∞ G] [CompactSpace G] [T2Space G]
+    {A : Type*} [Group A] [TopologicalSpace A] [IsTopologicalGroup A]
+    [CompactSpace A] [T2Space A] (i : G →ₜ* A) (hi : Function.Injective i) :
+    ∃ d : ℕ, ∃ ρ : A →ₜ* U d, Function.Injective (ρ.comp i) := by
   classical
   let : IsTopologicalGroup G := topologicalGroup_of_lieGroup 𝓘(ℝ,E) ∞
   obtain ⟨s,r,hop,h1,hcont,hmin,hgrowth⟩ := Lie.local_growth E G
-  have sep (x : ↥(sᶜ : Set G)) : ∃ d : ℕ, ∃ ρ : G →ₜ* U d, ρ x.val ≠ ρ 1 :=
-    peter_weyl G x.val 1 (fun h => x.property (h.symm ▸ h1))
+  have sep (x : ↥(sᶜ : Set G)) : ∃ d : ℕ, ∃ ρ : A →ₜ* U d, ρ (i x.val) ≠ ρ (i 1) :=
+    peter_weyl A (i x.val) (i 1) (fun h => x.property ((hi h).symm ▸ h1))
   choose d ρ hρ using sep
-  let O (x : ↥(sᶜ : Set G)) := {y : G | ρ x y ≠ ρ x 1}
-  have hopen (x) : IsOpen (O x) := isOpen_ne_fun (map_continuous (ρ x)) continuous_const
+  let O (x : ↥(sᶜ : Set G)) := {y : G | ρ x (i y) ≠ ρ x (i 1)}
+  have hopen (x) : IsOpen (O x) :=
+    isOpen_ne_fun ((map_continuous (ρ x)).comp (map_continuous i)) continuous_const
   obtain ⟨t,ht⟩ := hop.isClosed_compl.isCompact.elim_finite_subcover O hopen
     (fun x hx => Set.mem_iUnion.mpr ⟨⟨x,hx⟩, hρ _⟩)
   let e := (Fintype.equivFin t).symm
   let n (j : Fin (Fintype.card t)) := d (e j).val
-  let f : ∀ j, G →ₜ* U (n j) := fun j => ρ (e j).val
-  let π := directSum (d := n) f
+  let f : ∀ j, A →ₜ* U (n j) := fun j => ρ (e j).val
+  let π := (directSum (d := n) f).comp i
   let K := {x : G | π x = 1}
   have hsub : K ⊆ s := by
     intro x hx
     by_contra hn
-    obtain ⟨i,hi⟩ := Set.mem_iUnion.mp (ht (show x ∈ sᶜ from hn))
-    obtain ⟨hi,hneq⟩ := Set.mem_iUnion.mp hi
-    obtain ⟨j,hj⟩ := e.surjective ⟨i,hi⟩
-    have hh := directSum_detect (d := n) f (show π x = π 1 from
+    obtain ⟨a,ha⟩ := Set.mem_iUnion.mp (ht (show x ∈ sᶜ from hn))
+    obtain ⟨ha,hneq⟩ := Set.mem_iUnion.mp ha
+    obtain ⟨j,hj⟩ := e.surjective ⟨a,ha⟩
+    have hh := directSum_detect (d := n) (x := i x) (y := i 1) f (show π x = π 1 from
       (show π x = 1 from hx).trans (map_one π).symm) j
-    change ρ (e j).val x = ρ (e j).val 1 at hh
+    change ρ (e j).val (i x) = ρ (e j).val (i 1) at hh
     rw [hj] at hh
     exact hneq hh
   have hK : IsCompact K := (isClosed_eq (map_continuous π) continuous_const).isCompact
@@ -128,7 +133,7 @@ theorem compact_lie_linear (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ 
   have hz1 : z = 1 := by
     by_contra hn
     exact lt_irrefl _ (hlt z hz hn)
-  refine ⟨_,π, fun x y h => ?_⟩
+  refine ⟨_,directSum (d := n) f, fun x y h => ?_⟩
   apply mul_inv_eq_one.mp
   by_contra hn
   have hx : x * y⁻¹ ∈ K := by
@@ -136,29 +141,12 @@ theorem compact_lie_linear (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ 
     rw [map_mul,map_inv,h,mul_inv_cancel]
   exact (hlt _ hx hn).not_ge (hz1.symm ▸ hmin _)
 
-/-- Proposition A for arbitrary compact Hausdorff real Lie groups.
-The common target is a finite-dimensional unitary group. -/
-def LieBase (G : Type) [Group G] [TopologicalSpace G] : Prop :=
-  ∀ (E F : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {A B : Type u} [Group A] [Group B] [TopologicalSpace A] [TopologicalSpace B]
-    [ChartedSpace E A] [ChartedSpace F B] [LieGroup 𝓘(ℝ,E) ∞ A] [LieGroup 𝓘(ℝ,F) ∞ B]
-    [CompactSpace A] [CompactSpace B] [T2Space A] [T2Space B]
-    (i : G →ₜ* A) (j : G →ₜ* B), Function.Injective i → Function.Injective j → UnitaryAmalgam i j
-
-lemma LinearBase.lie {G : Type} [Group G] [TopologicalSpace G]
-    (h : LinearBase.{u} G) : LieBase.{u,v} G := by
-  intro E F _ _ _ _ A B _ _ _ _ _ _ _ _ _ _ _ _ i j hi hj
-  let : IsTopologicalGroup A := topologicalGroup_of_lieGroup 𝓘(ℝ,E) ∞
-  let : IsTopologicalGroup B := topologicalGroup_of_lieGroup 𝓘(ℝ,F) ∞
-  exact h i j hi hj (compact_lie_linear E A) (compact_lie_linear F B)
-
-/-- Proposition A and Theorem B for the three bases, with the
-Catlin–D'Angelo implication on frame kernels as the only input. -/
-theorem paper_certificate (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo m) :
-    (LieBase.{u,v} Circle ∧ LieBase.{u,v} SU2 ∧ LieBase.{u,v} SO3) ∧
-    (AmalgamationBase.{u} Circle ∧ AmalgamationBase.{u} SU2 ∧ AmalgamationBase.{u} SO3) := by
-  obtain ⟨⟨a,b,c⟩,d⟩ := certificate.{u} cd
-  exact ⟨⟨a.lie,b.lie,c.lie⟩,d⟩
+/-- Apply finite detection to the entire compact Lie group. -/
+theorem compact_lie_linear (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (G : Type u) [Group G] [TopologicalSpace G] [ChartedSpace E G]
+    [LieGroup 𝓘(ℝ,E) ∞ G] [CompactSpace G] [T2Space G] : UnitaryLinear G := by
+  let : IsTopologicalGroup G := topologicalGroup_of_lieGroup 𝓘(ℝ,E) ∞
+  obtain ⟨d,ρ,hρ⟩ := compact_lie_detect E G (ContinuousMonoidHom.id G) Function.injective_id
+  exact ⟨d,ρ,hρ⟩
 
 end Bergman

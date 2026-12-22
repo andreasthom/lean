@@ -1,9 +1,12 @@
 module
 
-public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.Data.Multiset.Fintype
 public import Bergman.Kernel
+public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis
+public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
 public import Bergman.DirectSum
-public import Bergman.Amalgamation
 
 /-! The Fourier step and Proposition C. Schur positivity is expressed by the
 alternant identity after multiplying by the Vandermonde determinant. -/
@@ -37,166 +40,115 @@ def SchurPositive (m : ℕ) (p : ℤ[X]) : Prop :=
     ∀ x : Fin m → ℂ, (∏ j, aeval (x j) p) * alternant (delta m) x =
       ∑ i, (c i : ℂ) * alternant (e i) x
 
-/-- A finite quadratic form test of a function on U(m). -/
-def test (g : Fin r → U m) (v : Fin r → ℂ) (f : U m → ℂ) : ℂ :=
-  ∑ i, star (v i) * ∑ j, f (g i * (g j)⁻¹) * v j
+lemma same_charpoly (A B : Mat m) (he : A.charpoly = B.charpoly) (k : ℕ) :
+    (1 + A^k).det = (1 + B^k).det := by
+  have hh (r : ℂ) : (A - r • (1 : Mat m)).det = (B - r • (1 : Mat m)).det := by
+    have e := congrArg (Polynomial.eval r) he
+    simp only [Matrix.eval_charpoly, Matrix.scalar_apply, ← Matrix.smul_one_eq_diagonal] at e
+    rw [← neg_sub, det_neg, e, ← det_neg, neg_sub]
+  have h (M : Mat m) : (1 + M^k).det = pencil k 1 M := by
+    simpa using (pencil_eval k M (1 : Polynomial ℂ) Polynomial.X).symm
+  rw [h A,h B]
+  simp only [pencil,hh]
 
-lemma test_nonneg {f : U m → ℂ} (h : PositiveType f) (g : Fin r → U m)
-    (v : Fin r → ℂ) : 0 ≤ (test g v f).re :=
-  (h r g).re_dotProduct_nonneg v
+abbrev Part (m : ℕ) := {μ : YoungDiagram // μ.colLen 0 ≤ m}
+abbrev SymmZ (m : ℕ) := ↥(MvPolynomial.symmetricSubalgebra (Fin m) ℤ)
 
-lemma test_linear {l : ℕ} (g : Fin r → U m) (v : Fin r → ℂ)
-    (c : Fin l → ℂ) (f : Fin l → U m → ℂ) :
-    test g v (fun u => ∑ i, c i * f i u) = ∑ i, c i * test g v (f i) := by
-  unfold test
-  simp only [Finset.mul_sum, Finset.sum_mul]
-  rw [Finset.sum_comm (f := fun i a =>
-    ∑ b, c i * (star (v a) * (f i (g a * (g b)⁻¹) * v b)))]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro b _
-  ring
+def evalSymm (x : Fin m → ℂ) : SymmZ m →ₐ[ℤ] ℂ :=
+  (MvPolynomial.aeval x).comp (MvPolynomial.symmetricSubalgebra (Fin m) ℤ).val
 
-/-- A finite form of matrix-coefficient orthogonality. For each member
-of a finite inequivalent family a finite combination of evaluations
-can isolate a single matrix unit, with all the other blocks zero.
-Only the resulting quadratic test values are needed here. -/
-def Isolated {l : ℕ} (χ : Fin l → U m → ℂ) : Prop :=
-  ∀ i, ∃ (r : ℕ) (g : Fin r → U m) (v : Fin r → ℂ),
-    ∀ j, test g v (χ j) = if j = i then 1 else 0
+def shifted (a : Part m) (j : Fin m) := a.val.betaNumber m j
 
-/-- The entries of all the blocks, indexed without identifying rows
-belonging to distinct representations. -/
-abbrev Entries {l : ℕ} (d : Fin l → ℕ) := Σ i, Fin (d i) × Fin (d i)
+/-- Macdonald I §3 (3.2), indexed by Young diagrams with at most m rows. -/
+structure Macdonald (m : ℕ) where
+  basis : Module.Basis (Part m) ℤ (SymmZ m)
+  alternants : ∀ (a : Part m) x,
+    evalSymm x (basis a) * alternant (delta m) x = alternant (shifted a) x
 
-def coefficients {l : ℕ} {d : Fin l → ℕ} (ρ : ∀ i, U m →ₜ* U (d i))
-    (p : Entries d) (u : U m) := (ρ p.1 u).val p.2.1 p.2.2
+def schurZ (a : Part m) : SymmZ m := TauCeti.symmetricDiagramSchurPoly m ℤ a.val
 
-/-- Finite interpolation follows from independence of the functions.
-This uses no Haar integration. -/
-lemma interpolate {I Y : Type} [Finite I] {f : I → Y → ℂ}
-    (h : LinearIndependent ℂ f) (w : I → ℂ) :
-    ∃ (r : ℕ) (g : Fin r → Y) (c : Fin r → ℂ), ∀ i, (∑ j, c j * f i (g j)) = w i := by
+lemma independent_schurZ : LinearIndependent ℤ (schurZ (m := m)) := by
+  apply LinearIndependent.of_comp
+    (MvPolynomial.symmetricSubalgebra (Fin m) ℤ).val.toLinearMap
+  change LinearIndependent ℤ (fun a : Part m => (TauCeti.symmetricDiagramSchurPoly m ℤ a.val).val)
+  simp only [TauCeti.coe_symmetricDiagramSchurPoly]
+  exact TauCeti.linearIndependent_diagramSchurPoly (R := ℤ) (N := m)
+
+lemma span_schurZ : ⊤ ≤ Submodule.span ℤ (Set.range (schurZ (m := m))) := by
+  rw [← TauCeti.span_symmetricDiagramSchurPoly_eq_top (N := m) (R := ℤ)]
+  apply Submodule.span_le.mpr
+  rintro _ ⟨μ,rfl⟩
+  by_cases h : μ.colLen 0 ≤ m
+  · exact Submodule.subset_span ⟨⟨μ,h⟩,rfl⟩
+  · rw [TauCeti.symmetricDiagramSchurPoly_eq_zero_of_lt_colLen (not_le.mp h)]
+    exact Submodule.zero_mem _
+
+def integralBasis (m : ℕ) : Module.Basis (Part m) ℤ (SymmZ m) :=
+  Module.Basis.mk independent_schurZ span_schurZ
+
+lemma integralBasis_apply (a : Part m) : integralBasis m a = schurZ a :=
+  Module.Basis.mk_apply _ _ _
+
+lemma eval_alternant (x : Fin m → ℂ) (e : Fin m → ℕ) :
+    MvPolynomial.aeval x (TauCeti.alternant (Fin m) ℤ e) = alternant e x := by
+  rw [TauCeti.alternant_def, alternant, AlgHom.map_det]
+  congr 1
+  ext i j
+  simp [AlgHom.mapMatrix_apply]
+
+def macdonald (m : ℕ) : Macdonald m where
+  basis := integralBasis m
+  alternants a x := by
+    rw [integralBasis_apply]
+    have h := congrArg (MvPolynomial.aeval x)
+      (TauCeti.diagramSchurPoly_mul_alternant (R := ℤ) m a.val a.property)
+    rw [map_mul, eval_alternant, eval_alternant] at h
+    change MvPolynomial.aeval x (TauCeti.symmetricDiagramSchurPoly m ℤ a.val).val * _ = _
+    rw [TauCeti.coe_symmetricDiagramSchurPoly]
+    exact h
+
+def PolynomialRep {d : ℕ} (ρ : U m →ₜ* U d) : Prop :=
+  ∀ i j, ∃ p : MvPolynomial (Fin m × Fin m) ℂ, ∀ u,
+    (ρ u).val i j = MvPolynomial.aeval (fun a => u.val a.1 a.2) p
+
+/-- The integral symmetric polynomial on the maximal torus. -/
+def torusPolynomial (m : ℕ) (k : Fin s → ℕ) (n : ℕ) : SymmZ m :=
+  ⟨(∏ i : Fin m, ∏ j, (1 + MvPolynomial.X i ^ k j)) ^ n, by
+    intro e
+    simp only [map_pow, map_prod, map_add, map_one, MvPolynomial.rename_X]
+    exact congrArg (· ^ n) (Equiv.prod_comp e (fun i =>
+      ∏ j, (1 + (MvPolynomial.X i : MvPolynomial (Fin m) ℤ) ^ k j)))⟩
+
+lemma torus_eval (k : Fin s → ℕ) (n : ℕ) (x : Fin m → ℂ) :
+    evalSymm x (torusPolynomial m k n) = ∏ i, aeval (x i) (binomials k ^ n) := by
+  simp [evalSymm, torusPolynomial, binomials, map_prod, Finset.prod_pow]
+
+lemma restrict_Q (k : Fin s → ℕ) (n : ℕ) (u : U m) (x : Fin m → ℂ)
+    (hx : u.val.charpoly = (diagonal x).charpoly) :
+    Q k u ^ n = evalSymm x (torusPolynomial m k n) := by
+  have hd (j : Fin s) : (1 + u.val ^ k j).det = ∏ i, (1 + x i ^ k j) := by
+    rw [same_charpoly _ _ hx, diagonal_pow, ← diagonal_one, diagonal_add, det_diagonal]
+    rfl
+  simp only [Q, hd, torus_eval, binomials, map_pow, map_prod, map_add, map_one, aeval_X,
+    Finset.prod_pow]
+  rw [Finset.prod_comm]
+
+/-- Integral coordinates are obtained by applying the basis inverse. -/
+lemma schur_coordinates (S : Macdonald m) (P : SymmZ m) :
+    ∃ (l : ℕ) (a : Fin l → Part m) (c : Fin l → ℤ), Function.Injective a ∧
+      ∀ x, evalSymm x P = ∑ i, (c i : ℂ) * evalSymm x (S.basis (a i)) := by
   classical
-  have hw : w ∈ Submodule.span ℂ (Set.range (flip f)) := by
-    rw [span_flip_eq_top_iff_linearIndependent.mpr h]
-    exact Submodule.mem_top
-  obtain ⟨a,ha⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hw
-  let e := (Fintype.equivFin a.support).symm
-  refine ⟨_, fun j => (e j).val, fun j => a (e j).val, fun i => ?_⟩
-  have hi := congrFun ha i
-  simp only [Finsupp.sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, flip] at hi
-  rw [← hi, Finset.sum_subtype a.support (p := fun y => y ∈ a.support) (fun _ => Iff.rfl)]
-  exact e.sum_comp (fun j => a j.val * f i j.val)
-
-/-- A character test is the squared Hilbert–Schmidt norm of a matrix sum. -/
-lemma test_trace {d : ℕ} (ρ : U m →ₜ* U d) (g : Fin r → U m) (c : Fin r → ℂ) :
-    test g (fun i => star (c i)) (fun u => tr (ρ u)) =
-      let L := ∑ i, c i • (ρ (g i)).val
-      (L * Lᴴ).trace := by
-  simp only [test, star_star, tr, map_mul, map_inv, Matrix.UnitaryGroup.mul_val,
-    Matrix.UnitaryGroup.inv_val, star_eq_conjTranspose, conjTranspose_sum, conjTranspose_smul,
-    Finset.sum_mul, Finset.mul_sum, Matrix.smul_mul, Matrix.mul_smul, trace_sum, trace_smul,
-    smul_eq_mul]
-  conv_rhs => rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
-
-/-- Isolate the (0,0) matrix unit of one block and zero out all others. -/
-theorem isolate_of_independent {l : ℕ} {d : Fin l → ℕ} (ρ : ∀ i, U m →ₜ* U (d i))
-    (hd : ∀ i, 0 < d i) (h : LinearIndependent ℂ (coefficients ρ)) :
-    Isolated (fun i u => tr (ρ i u)) := by
-  intro i
-  let w (a : Entries d) : ℂ :=
-    if a.1 = i ∧ a.2.1.val = 0 ∧ a.2.2.val = 0 then 1 else 0
-  obtain ⟨r,g,c,hc⟩ := interpolate h w
-  refine ⟨r,g,fun a => star (c a), fun j => ?_⟩
-  rw [test_trace]
-  let L := ∑ a, c a • (ρ j (g a)).val
-  have entry (a b : Fin (d j)) :
-      L a b = if j = i ∧ a.val = 0 ∧ b.val = 0 then 1 else 0 := by
-    simpa only [L, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, coefficients, w]
-      using hc ⟨j,a,b⟩
-  change (L * Lᴴ).trace = _
-  by_cases hj : j = i
-  · have : NeZero (d j) := ⟨(hd j).ne'⟩
-    have e (a : Fin (d j)) : a.val = 0 ↔ a = 0 := by
-      constructor
-      · intro ha; exact Fin.ext ha
-      · intro ha; simp [ha]
-    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
-      entry, hj, e, ite_and, apply_ite]
-  · have hz : L = 0 := by ext a b; simp [entry, hj]
-    simp [hz, hj]
-
-/-- No sign assumption on the integers. -/
-theorem fourier_nonnegative {l : ℕ} {χ : Fin l → U m → ℂ} (sep : Isolated χ)
-    (c : Fin l → ℤ) (hp : PositiveType (fun u => ∑ i, (c i : ℂ) * χ i u)) :
-    ∀ i, 0 ≤ c i := by
-  intro i
-  obtain ⟨r,g,v,h⟩ := sep i
-  have he := test_nonneg hp g v
-  rw [test_linear g v (fun i => (c i : ℂ)) χ] at he
-  simp only [h, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-    ite_true, Complex.intCast_re] at he
-  exact_mod_cast he
-
-/-- The external integral Schur basis and irreducible-character facts.
-The same *signed* coefficients occur in both expansions. -/
-structure Expansion (m : ℕ) (p : ℤ[X]) where
-  l : ℕ
-  e : Fin l → Fin m → ℕ
-  decreasing : ∀ i, StrictAnti (e i)
-  c : Fin l → ℤ
-  d : Fin l → ℕ
-  ρ : ∀ i, U m →ₜ* U (d i)
-  polynomial : ∀ x : Fin m → ℂ, (∏ j, aeval (x j) p) * alternant (delta m) x =
-    ∑ i, (c i : ℂ) * alternant (e i) x
-  character : ∀ u : U m, detEval p u = ∑ i, (c i : ℂ) * tr (ρ i u)
-  nonzero : ∀ i, 0 < d i
-  independent : LinearIndependent ℂ (coefficients ρ)
-
-def Realizable (m : ℕ) (p : ℤ[X]) : Prop :=
-  ∃ d : ℕ, ∃ ρ : U m →ₜ* U d, ∀ u, tr (ρ u) = detEval p u
-
-theorem schur_of_positive {p : ℤ[X]} (D : Expansion m p)
-    (h : PositiveType (m := m) (detEval p)) :
-    SchurPositive m p ∧ Realizable m p := by
-  have sep := isolate_of_independent D.ρ D.nonzero D.independent
-  have hp := fourier_nonnegative sep D.c (by
-    convert h using 1
-    exact funext fun u => (D.character u).symm)
-  let c (i : Fin D.l) := (D.c i).toNat
-  have hc (i : Fin D.l) : (c i : ℂ) = (D.c i : ℂ) := by
-    rw [← Int.cast_natCast, show (c i : ℤ) = D.c i from Int.toNat_of_nonneg (hp i)]
-  constructor
-  · refine ⟨D.l, D.e, c, D.decreasing, fun x => ?_⟩
-    simp only [hc, D.polynomial]
-  · obtain ⟨d,ρ,hρ⟩ := sum_characters D.ρ c
-    exact ⟨d,ρ,fun u => by simp only [hρ, hc, D.character]⟩
-
-/-- The extra signed-expansion hypothesis is confined to the Schur
-coefficient assertion. Only the prescribed list and sufficiently large
-powers occur in this hypothesis. -/
-theorem propositionC (cd : CatlinDAngelo m) (k : Fin s → ℕ) (hk : ∃ j, k j = 1)
-    (expansion : ∃ M : ℕ, ∀ n ≥ M, Nonempty (Expansion m (binomials k ^ n))) :
-    ∃ N : ℕ, ∀ n ≥ N, SchurPositive m (binomials k ^ n) ∧
-      Realizable m (binomials k ^ n) := by
-  obtain ⟨N,hN⟩ := eventual_positive_type cd k hk
-  obtain ⟨M,hM⟩ := expansion
-  refine ⟨max N M, fun n hn => ?_⟩
-  obtain ⟨E⟩ := hM n ((le_max_right _ _).trans hn)
-  apply schur_of_positive E
-  have he : (detEval (binomials k ^ n) : U m → ℂ) = fun u => Q k u ^ n :=
-    funext (det_binomials k n)
-  rw [he]
-  exact hN n ((le_max_left _ _).trans hn)
+  let c := S.basis.repr P
+  let t := c.support
+  let e := (Fintype.equivFin t).symm
+  refine ⟨_, fun i => (e i).val, fun i => c (e i), Subtype.val_injective.comp e.injective, ?_⟩
+  intro x
+  have h := S.basis.linearCombination_repr P
+  rw [Finsupp.linearCombination_apply, Finsupp.sum] at h
+  have ha := congrArg (evalSymm x) h.symm
+  simp only [map_sum, zsmul_eq_mul, map_mul, map_intCast] at ha
+  rw [ha]
+  let g (i : Part m) := (c i : ℂ) * evalSymm x (S.basis i)
+  exact (Finset.sum_attach t g).symm.trans (e.sum_comp (fun i => g i.val)).symm
 
 end Bergman

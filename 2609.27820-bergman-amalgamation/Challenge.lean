@@ -8,24 +8,114 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+public import Mathlib.Order.Hom.PowersetCard
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
+public import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
-# Compact amalgamation over the circle, SU(2) and SO(3)
+# Bergman's amalgamation problem over the circle
 
-Conditional version of Proposition A and Theorem B of Andreas Thom,
-*Bergman's amalgamation problem over the circle*, arXiv:2609.27820v2.
+The claim is the implication in Andreas Thom, arXiv:2609.27820v2,
+Propositions C and A and Theorem B. The only external literature hypothesis
+is the Grassmannian case of Catlin and D’Angelo (1999), Theorem 1, p. 44,
+doi:10.4310/MRL.1999.v6.n1.a4. This project assumes that result explicitly.
+It does not formalize its proof.
 
-If the frame implication below holds in each positive rank, any two compact
-Hausdorff groups containing the same one of the three base groups embed
-into a compact Hausdorff group with their specified copies identified.
+For q a product of binomials 1 + X^k including a factor with k = 1, all
+sufficiently high powers of the torus polynomial have nonnegative integral
+Schur coefficients and yield polynomial unitary characters. For the circle,
+SU(2) and SO(3), any two compact Hausdorff groups containing the same base
+embed in a compact Hausdorff group with their specified copies identified.
 For compact Lie groups a finite-dimensional unitary group suffices.
 No further constraint is placed on the intersection of the images.
 
-The analytic hypothesis isolates the passage from positivity, strict
-Cauchy–Schwarz and a quantitative separation estimate to Hermitian squares
-on the graph chart. The application of the complex-geometric theorem in
-Section 2 of the paper is external to this conditional formalization.
+The independent statement below reproduces the definitions used by the
+proof so that its only imports are from Mathlib.
 -/
+
+@[expose] public noncomputable section
+namespace CatlinDAngelo.Grassmannian
+open Matrix InnerProductSpace Laplacian
+open scoped Matrix
+
+abbrev Mat (m : ℕ) := Matrix (Fin m) (Fin m) ℂ
+
+variable {m : ℕ}
+
+/-- The two blocks of an m by 2m matrix. Rank is imposed separately. -/
+structure Frame (m : ℕ) where
+  A : Mat m
+  B : Mat m
+
+def graphFrame (Z : Mat m) : Frame m := ⟨1,Z⟩
+def changeFrame (E : Mat m) (V : Frame m) : Frame m := ⟨E * V.A, E * V.B⟩
+def rows (V : Frame m) := Matrix.fromCols V.A V.B
+
+def Normalized (V : Frame m) := V.A * V.Aᴴ + V.B * V.Bᴴ = 1
+def FullFrame (V : Frame m) :=
+  ∃ E : Mat m, E.det ≠ 0 ∧ Normalized (changeFrame E V)
+
+def SamePlane (V W : Frame m) : Prop :=
+  ∃ E F : Mat m, E.det ≠ 0 ∧ F.det ≠ 0 ∧ E * rows V = F * rows W
+
+/-- An increasing selection of m columns indexes a maximal minor. -/
+abbrev Minor (m : ℕ) := ↥(Set.powersetCard (Fin (m+m)) m)
+
+def wide (V : Frame m) := (rows V).submatrix id finSumFinEquiv.symm
+
+def minor (V : Frame m) (t : Minor m) :=
+  ((wide V).submatrix id (Set.powersetCard.ofFinEmbEquiv.symm t)).det
+
+abbrev Kernel (m : ℕ) := Frame m → Frame m → ℂ
+
+/-- Products of d diagonal sesquilinear forms in the maximal minors.
+Hermitian symmetry is a separate hypothesis on the product. -/
+inductive Biform : ℕ → Kernel m → Prop
+  | one : Biform 0 (fun _ _ => 1)
+  | linear (a : Minor m → ℂ) : Biform 1 (fun V W =>
+      ∑ t, a t * minor V t * star (minor W t))
+  | mul {k l : ℕ} {K L : Kernel m} (h : Biform k K) (g : Biform l L) :
+      Biform (k + l) (fun V W => K V W * L V W)
+
+def shift (V W : Frame m) (t : ℂ) : Frame m := ⟨V.A + t • W.A, V.B + t • W.B⟩
+
+def potential (K : Kernel m) (V W : Frame m) (z : ℂ) :=
+  Real.log (K (shift V W z) (shift V W z)).re
+
+/-- The real Laplacian along a complex line, four times the Levi form. -/
+def curvature (K : Kernel m) (V W : Frame m) := Δ (potential K V W) 0
+
+/-- Strict positivity in every nonzero horizontal direction at a normalized frame. -/
+def PositiveCurvature (K : Kernel m) : Prop :=
+  ∀ (V W : Frame m), Normalized V → rows W * (rows V)ᴴ = 0 → rows W ≠ 0 →
+    0 < curvature K V W
+
+/-- A finite Hermitian square decomposition on the specified domain. -/
+def Squares {X : Type} (K : X → X → ℂ) : Prop :=
+  ∃ r : ℕ, ∃ a : X → Fin r → ℂ, ∀ x y, K x y = ∑ l, a x l * star (a y l)
+
+/-- For a Hermitian algebraic kernel with the Plücker transformation law,
+positive diagonal, strict Cauchy–Schwarz on distinct planes and positive
+curvature, all sufficiently high powers are sums of Hermitian squares on
+the graph chart. The threshold may depend on the degree and the kernel. -/
+def eventualHermitianSquares (m : ℕ) : Prop :=
+  ∀ (d : ℕ) (K : Kernel m), Biform d K →
+    (∀ V W, star (K V W) = K W V) →
+    (∀ (E F : Mat m) V W, K (changeFrame E V) (changeFrame F W) =
+      (E.det * star F.det)^d * K V W) →
+    (∀ V, FullFrame V → 0 < (K V V).re) →
+    (∀ V W, FullFrame V → FullFrame W → ¬ SamePlane V W →
+      ‖K V W‖^2 < (K V V).re * (K W W).re) →
+    PositiveCurvature K →
+    ∃ N : ℕ, ∀ n ≥ N, Squares (fun z w : Mat m => K (graphFrame z) (graphFrame w) ^ n)
+
+end CatlinDAngelo.Grassmannian
+end
 
 @[expose] public noncomputable section
 namespace Bergman
@@ -47,71 +137,44 @@ abbrev SU2 := ↥(Matrix.specialUnitaryGroup (Fin 2) ℂ)
 /-- The real special orthogonal group of degree three. -/
 abbrev SO3 := ↥(Matrix.specialOrthogonalGroup (Fin 3) ℝ)
 
-/-- Two blocks of an m by 2m matrix, possibly rank deficient. -/
-structure Frame (m : ℕ) where
-  A : Mat m
-  B : Mat m
+/-- Trace of the unitary matrix. -/
+def tr {m : ℕ} (u : U m) := u.val.trace
 
-/-- The horizontal concatenation of the blocks. -/
-def rows (V : Frame m) := Matrix.fromCols V.A V.B
+/-- Product of the binomials with the listed natural exponents. -/
+def binomials (k : Fin s → ℕ) : ℤ[X] := ∏ j, (1 + X ^ k j)
 
-/-- The graph chart with first block the identity. -/
-def graphFrame (Z : Mat m) : Frame m := ⟨1,Z⟩
+/-- Determinant of the integer polynomial evaluated at the unitary matrix. -/
+def detEval (p : ℤ[X]) (u : U m) := (aeval u.val p).det
 
-/-- Left multiplication of the rows by E. -/
-def changeFrame (E : Mat m) (V : Frame m) : Frame m := ⟨E * V.A, E * V.B⟩
+/-- The staircase exponents m−1, …, 0. -/
+def delta (m : ℕ) (i : Fin m) : ℕ := m - 1 - i.val
 
-/-- The rows are orthonormal. -/
-def Normalized (V : Frame m) := V.A * V.Aᴴ + V.B * V.Bᴴ = 1
+/-- Alternating determinant with the specified column exponents. -/
+def alternant (e : Fin m → ℕ) (x : Fin m → ℂ) : ℂ :=
+  (Matrix.of fun i j => x i ^ e j).det
 
-/-- The rows can be orthonormalized by an invertible change of basis. -/
-def FullFrame (V : Frame m) :=
-  ∃ E : Mat m, E.det ≠ 0 ∧ Normalized (changeFrame E V)
+/-- Nonnegative integral Schur expansion of the product over the m variables.
+Multiplication by the Vandermonde determinant clears the denominator.
+The strictly decreasing exponent lists are partitions plus the staircase. -/
+def SchurPositive (m : ℕ) (p : ℤ[X]) : Prop :=
+  ∃ (l : ℕ) (e : Fin l → Fin m → ℕ) (c : Fin l → ℕ), (∀ i, StrictAnti (e i)) ∧
+    ∀ x : Fin m → ℂ, (∏ j, aeval (x j) p) * alternant (delta m) x =
+      ∑ i, (c i : ℂ) * alternant (e i) x
 
-/-- The two row matrices agree after invertible changes of basis. -/
-def SamePlane (V W : Frame m) : Prop :=
-  ∃ E F : Mat m, E.det ≠ 0 ∧ F.det ≠ 0 ∧ E * rows V = F * rows W
+/-- All matrix entries are complex polynomials in the entries of the input. -/
+def PolynomialRep {d : ℕ} (ρ : U m →ₜ* U d) : Prop :=
+  ∀ i j, ∃ p : MvPolynomial (Fin m × Fin m) ℂ, ∀ u,
+    (ρ u).val i j = MvPolynomial.aeval (fun a => u.val a.1 a.2) p
 
-/-- Roots of the binomial with multiplicities. -/
-def factors (k : ℕ) := (X ^ k + C (1 : ℂ)).roots
+/-- The determinant function is the trace of a polynomial unitary representation. -/
+def PolynomialCharacter (m : ℕ) (p : ℤ[X]) : Prop :=
+  ∃ d : ℕ, ∃ ρ : U m →ₜ* U d, PolynomialRep ρ ∧ ∀ u, tr (ρ u) = detEval p u
 
-/-- The determinant product associated to the binomial of exponent k.
-The zero exponent contributes the constant 2 to the power m. -/
-def pencil (k : ℕ) (P Q : Mat m) : ℂ :=
-  if k = 0 then ((1 : Mat m) + 1).det
-  else ((factors k).map fun r => (Q - r • P).det).prod
-
-/-- The binomial kernel evaluated on two row matrices. -/
-def frameKernel (k : ℕ) (V W : Frame m) :=
-  pencil k (V.A * W.Aᴴ) (V.B * W.Bᴴ)
-
-/-- The kernel of the entire finite list of exponents. -/
-def productKernel (k : Fin s → ℕ) (V W : Frame m) := ∏ j, frameKernel (k j) V W
-
-/-- The point V + tW on a complex affine line of frames. -/
-def shift (V W : Frame m) (t : ℂ) : Frame m := ⟨V.A + t • W.A, V.B + t • W.B⟩
-
-/-- A uniform quadratic gap along each nonzero horizontal direction.
-The positive constant may depend on the base frame and direction. -/
-def QuadraticSeparation (K : Frame m → Frame m → ℂ) : Prop :=
-  ∀ V W, Normalized V → rows W * (rows V)ᴴ = 0 → rows W ≠ 0 →
-    ∃ c : ℝ, 0 < c ∧ ∀ t : ℂ, (1 + ‖t‖^2 * c) * ‖K V (shift V W t)‖^2 ≤
-      (K V V).re * (K (shift V W t) (shift V W t)).re
-
-/-- Finite Gram factorization of the kernel by complex functions. -/
-def Squares {X : Type} (K : X → X → ℂ) : Prop :=
-  ∃ r : ℕ, ∃ a : X → Fin r → ℂ, ∀ x y, K x y = ∑ l, a x l * star (a y l)
-
-/-- Remaining analytic hypothesis in rank m. Three frame estimates imply
-eventual finite Hermitian square decompositions on the graph chart. -/
-def CatlinDAngelo (m : ℕ) : Prop :=
-  ∀ {s : ℕ} (k : Fin s → ℕ),
-    (∀ V : Frame m, FullFrame V → 0 < (productKernel k V V).re) →
-    (∀ V W : Frame m, FullFrame V → FullFrame W → ¬ SamePlane V W →
-      ‖productKernel k V W‖^2 < (productKernel k V V).re * (productKernel k W W).re) →
-    QuadraticSeparation (productKernel (m := m) k) →
-    ∃ N : ℕ, ∀ n ≥ N, Squares (fun z w : Mat m =>
-      productKernel k (graphFrame z) (graphFrame w) ^ n)
+/-- Eventual Schur positivity and polynomial character realization in rank m. -/
+def PropositionC (m : ℕ) : Prop :=
+  ∀ {s : ℕ} (k : Fin s → ℕ), (∃ j, k j = 1) →
+    ∃ N : ℕ, ∀ n ≥ N, SchurPositive m (binomials k ^ n) ∧
+      PolynomialCharacter m (binomials k ^ n)
 
 section
 variable {G : Type} [Group G] [TopologicalSpace G]
@@ -149,11 +212,19 @@ def AmalgamationBase (G : Type) [Group G] [TopologicalSpace G] : Prop :=
     [T2Space A] [T2Space B] (i : G →ₜ* A) (j : G →ₜ* B),
     Injective i → Injective j → CompactAmalgam i j
 
-/-- Conditional compact amalgamation for the three bases, including the
-finite-dimensional Lie case, under the stated frame hypothesis. -/
-theorem conditional_amalgamation (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo m) :
-    (LieBase.{u,v} Circle ∧ LieBase.{u,v} SU2 ∧ LieBase.{u,v} SO3) ∧
-    (AmalgamationBase.{u} Circle ∧ AmalgamationBase.{u} SU2 ∧ AmalgamationBase.{u} SO3) :=
+/-- Unitary amalgamation for compact Lie groups over the three bases. -/
+def PropositionA : Prop :=
+  LieBase.{u,v} Circle ∧ LieBase.{u,v} SU2 ∧ LieBase.{u,v} SO3
+
+/-- Compact amalgamation over the three bases. -/
+def TheoremB : Prop :=
+  AmalgamationBase.{u} Circle ∧ AmalgamationBase.{u} SU2 ∧ AmalgamationBase.{u} SO3
+
+/-- Propositions C and A and Theorem B of arXiv:2609.27820v2, conditional
+on the Grassmannian case of the Catlin–D’Angelo theorem in every positive rank. -/
+theorem conditional_amalgamation
+    (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
+    (∀ m : ℕ, 0 < m → PropositionC m) ∧ PropositionA.{u,v} ∧ TheoremB.{u} :=
   by sorry
 
 end Bergman

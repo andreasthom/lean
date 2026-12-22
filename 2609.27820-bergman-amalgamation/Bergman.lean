@@ -1,10 +1,28 @@
 module
+public import Bergman.Construction
 
-public import Bergman.Linearity
+/-! Andreas Thom, Bergman's amalgamation problem over the circle,
+arXiv:2609.27820v2. The only external mathematical hypothesis is the
+Grassmannian case of Catlin–D’Angelo, Theorem 1, p. 44 (1999).
+It is assumed as a published result. Its proof lies outside this project. -/
+@[expose] public noncomputable section
+namespace Bergman
+universe u v
 
-/-!
-# Bergman's amalgamation problem over the circle
+variable (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m)
 
-The top-level implication is `Bergman.paper_certificate`. Its remaining input
-is explicit in the statement. See README.md for its mathematical content.
--/
+include cd
+
+/-- Propositions C and A and Theorem B. -/
+theorem paper_certificate :
+    (∀ m : ℕ, 0 < m → PropositionC m) ∧ PropositionA.{u,v} ∧ TheoremB.{u} := by
+  have c (m : ℕ) (hm : 0 < m) : PropositionC m :=
+    propositionC (cd m hm)
+  have a : PropositionA.{u,v} := propositionA c
+  exact ⟨c, a, theoremB a.1⟩
+
+/-- Theorem B on its own, for auditing its proof dependencies. -/
+theorem amalgamation : TheoremB.{u} :=
+  theoremB (circleA.{u,0} (fun m hm => propositionC (cd m hm)))
+
+end Bergman

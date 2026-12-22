@@ -1,5 +1,6 @@
 module
 
+public import CatlinDAngelo.Grassmannian
 public import Bergman.Bounds
 public import Mathlib.Analysis.Matrix.PosDef
 
@@ -9,6 +10,7 @@ of roots. Each factor is −r times P − r⁻¹Q and the product of those
 scalars is 1. -/
 @[expose] public noncomputable section
 namespace Bergman
+open CatlinDAngelo.Grassmannian hiding Mat
 open Matrix Polynomial
 open scoped Matrix ComplexOrder
 
@@ -61,12 +63,6 @@ theorem pencil_eval (k : ℕ) (Y : Mat m) (a b : ℂ[X]) :
 
 def chartKernel (k : ℕ) (z w : Mat m) := (1 + (z * wᴴ)^k).det
 
-structure Frame (m : ℕ) where
-  A : Mat m
-  B : Mat m
-
-def graphFrame (Z : Mat m) : Frame m := ⟨1,Z⟩
-def changeFrame (E : Mat m) (V : Frame m) : Frame m := ⟨E * V.A, E * V.B⟩
 def frameKernel (k : ℕ) (V W : Frame m) :=
   pencil k (V.A * W.Aᴴ) (V.B * W.Bᴴ)
 
@@ -126,10 +122,6 @@ lemma normalized_pos (P Q : Mat m) (hp : P.PosSemidef) (hq : Q.PosSemidef)
       eval_X] at ht
     have bad : (((1-t)^k + t^k : ℝ) : ℂ) = 0 := by push_cast; exact ht
     exact (scalar_diagonal_pos t k).ne' (Complex.ofReal_eq_zero.mp bad)
-
-def Normalized (V : Frame m) := V.A * V.Aᴴ + V.B * V.Bᴴ = 1
-def FullFrame (V : Frame m) :=
-  ∃ E : Mat m, E.det ≠ 0 ∧ Normalized (changeFrame E V)
 
 theorem frame_positive (V : Frame m) (hv : FullFrame V) (k : ℕ) :
     0 < (frameKernel k V V).re ∧ (frameKernel k V V).im = 0 := by

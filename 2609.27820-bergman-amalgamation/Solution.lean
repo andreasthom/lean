@@ -2,16 +2,17 @@ module
 
 public import Bergman
 
-/-! Proof of the conditional statement for arXiv:2609.27820v2. -/
+/-! The only external literature hypothesis is Catlin–D’Angelo (1999),
+Theorem 1, p. 44, in the Grassmannian specialization of §2.1. -/
 public section
 namespace Bergman
 universe u v
 
-/-- Conditional compact amalgamation for the three bases, including the
-finite-dimensional Lie case, under the stated frame hypothesis. -/
-theorem conditional_amalgamation (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo m) :
-    (LieBase.{u,v} Circle ∧ LieBase.{u,v} SU2 ∧ LieBase.{u,v} SO3) ∧
-    (AmalgamationBase.{u} Circle ∧ AmalgamationBase.{u} SU2 ∧ AmalgamationBase.{u} SO3) :=
+/-- Propositions C and A and Theorem B of arXiv:2609.27820v2, conditional
+on the Grassmannian case of the Catlin–D’Angelo theorem in every positive rank. -/
+theorem conditional_amalgamation
+    (cd : ∀ m : ℕ, 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
+    (∀ m : ℕ, 0 < m → PropositionC m) ∧ PropositionA.{u,v} ∧ TheoremB.{u} :=
   paper_certificate cd
 
 end Bergman

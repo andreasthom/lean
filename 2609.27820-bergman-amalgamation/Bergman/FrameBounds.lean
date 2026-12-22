@@ -9,6 +9,7 @@ public import Mathlib.Topology.Algebra.Module.Cardinality
 singular ones, by perturbing each first block by a scalar matrix. -/
 @[expose] public noncomputable section
 namespace Bergman
+open CatlinDAngelo.Grassmannian hiding Mat
 open Matrix
 open scoped Matrix ComplexOrder
 

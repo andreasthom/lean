@@ -4,21 +4,21 @@ import re
 import sys
 
 project = Path(__file__).resolve().parent.parent
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else project / "BergmanCertificate.lean"
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else project / "Bergman2609_27820.lean"
 vendor = project / "Vendor/BanachProbability"
 deps = [vendor / "Defs.lean"] + [
     vendor / "Schatten" / (name + ".lean") for name in
     "Basic Spectral Dilation Trace Triangle Space Horn Complex".split()
 ]
-order = """Bounds Frames Plucker Schatten Exterior FrameBounds Quadratic Kernel
-DirectSum Characters Amalgamation Decomposition Circle Weights Axes Polar Rigidity
-Schur Virtual Supported Average Cancel Spectral PeterWeyl Reduction Linearity""".split()
+order = """Bounds Frames Plucker Schatten Exterior FrameBounds Minors Forms Curvature Kernel
+Embedding Pullback DirectSum Schur Models Fourier PropositionC Characters Faithful Amalgamation Decomposition Circle
+Weights Axes Polar Rigidity Spectral PeterWeyl Setup Linearity Reduction Construction""".split()
 src = [project / "Bergman" / (name + ".lean") for name in order]
 assert set(src) == set((project / "Bergman").glob("*.lean"))
 assert set(deps) == set(vendor.rglob("*.lean"))
 imports = {}
 blocks = []
-for path in deps + src + [project / "Audit.lean"]:
+for path in deps + [project / "CatlinDAngelo/Grassmannian.lean"] + src + [project / "Bergman.lean", project / "Audit.lean"]:
     body = []
     for line in path.read_text().splitlines():
         if line == "module":
@@ -26,10 +26,10 @@ for path in deps + src + [project / "Audit.lean"]:
         match = re.fullmatch(r"(?:public )?import (\S+)", line)
         if match:
             name = match[1]
-            if name.startswith(("Mathlib.", "Lean.")):
+            if name.startswith(("Mathlib.", "Lean.", "TauCeti.", "PaperLib.")):
                 imports[name] = None
             else:
-                assert name.startswith(("Bergman", "BanachProbability."))
+                assert name.startswith(("CatlinDAngelo.", "Bergman", "BanachProbability."))
             continue
         body.append(line)
     content = "\n".join(body).strip()
@@ -42,14 +42,18 @@ for path in deps + src + [project / "Audit.lean"]:
 header = """module
 
 """ + "\n".join("public import " + n for n in imports) + """
+-- The audit inspects the proof of the central Fourier theorem for its scalar formula.
+import all PaperLib.RepresentationTheory.Compact.BochnerGodement.Pontryagin
 
 /-!
 # Bergman's amalgamation problem over the circle
 
-Lean and Mathlib v4.37.1. The main theorem Bergman.paper_certificate assumes
-the specialized CatlinDAngelo implication in each positive rank.
-The Schur coefficient assertion Bergman.propositionC also requires
-signed expansions. The statements and axiom checks are at the end.
+Andreas Thom, arXiv:2609.27820v2. Lean and Mathlib v4.37.1.
+The imports require TauCeti and PaperLib as pinned in lake-manifest.json.
+This conditional formalization follows Sections 2–5. See Bergman.paper_certificate
+for the single Catlin–D’Angelo hypothesis and the statements proved from it.
+Bergman.amalgamation isolates the proof of Theorem B for the dependency audit.
+Developed with substantial AI assistance. Apache-2.0.
 
 The first nine sections adapt the Apache-2.0 sources of
 https://github.com/vltanh/lean4-banach-probability at
