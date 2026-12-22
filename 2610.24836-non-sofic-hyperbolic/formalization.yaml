@@ -2,8 +2,10 @@ version: "v0.4"
 project:
   name: "An example of a non-sofic hyperbolic group"
   description: >-
-    Sandhu and Thom (arXiv:2610.24836v1) construct a finite locally CAT(−1)
-    triangle complex with torsion-free, word-hyperbolic, non-sofic fundamental group.
+    Harjas Sandhu and Andreas Thom (arXiv:2610.24836v1) construct a torsion-free,
+    non-sofic word-hyperbolic group as the fundamental group of a finite locally
+    CAT(−1) triangle complex. Their construction builds on OpenAI’s breakthrough
+    example of a torsion-free hyperbolic group that is not residually finite.
     Lean proves the girth bound for D(5,q) over every field, the permutation
     obstruction, the cellular presentation and the global CAT(−1) comparison
     on the universal cover. Theorem A assumes metric realization, local CAT(−1)

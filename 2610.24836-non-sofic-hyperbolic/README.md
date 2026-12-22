@@ -1,6 +1,10 @@
 # An example of a non-sofic hyperbolic group
 
-[Harjas Sandhu and Andreas Thom, arXiv:2610.24836v1](https://arxiv.org/abs/2610.24836v1).
+[Harjas Sandhu and Andreas Thom](https://arxiv.org/abs/2610.24836v1)
+construct a torsion-free, non-sofic word-hyperbolic group in arXiv:2610.24836v1.
+Their construction builds on [OpenAI’s breakthrough example of a torsion-free
+hyperbolic group that is not residually finite](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/a-torsion-free-hyperbolic-group-that-is-not-residually-finite-September-23-2026/paper.pdf).
+
 Lean formalization by Andreas Thom with substantial assistance from OpenAI Codex.
 
 Run `./verify.sh` with Lean 4.37.0, Git and Python 3. On a fresh checkout,
