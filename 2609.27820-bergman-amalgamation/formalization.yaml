@@ -1,20 +1,13 @@
 version: "v0.4"
 project:
-  name: "Bergman's amalgamation problem over the circle — a conditional formalization"
+  name: "Bergman's amalgamation problem over the circle"
   description: >-
-    Andreas Thom's arXiv:2609.27820v2 is formalized in Lean for Propositions C and A
-    and Theorem B. The sole external mathematical hypothesis is the Grassmannian
-    case of Catlin and D’Angelo's published theorem on Hermitian squares
-    (1999, Theorem 1, p. 44). The certificate states this result explicitly
-    and proves its application. The proof of the cited result is outside the project.
-    For a product q of binomials 1 + X^k with natural exponents including 1,
-    sufficiently high powers of the product of q over the torus coordinates
-    have nonnegative integral Schur coefficients and are characters of
-    polynomial unitary representations. For each of the circle, SU(2) and SO(3),
-    two compact Hausdorff groups containing the specified base admit closed
-    embeddings into a compact Hausdorff group agreeing on the base.
-    In the compact Lie case the common target can be taken to be a
-    finite-dimensional unitary group.
+    This certificate for Andreas Thom’s “Bergman’s amalgamation problem over the circle”
+    (arXiv:2609.27820v2) proves Schur positivity and compact group amalgamation under
+    one external hypothesis. It assumes the Grassmannian case of D. W. Catlin and
+    J. P. D’Angelo, “An isometric imbedding theorem for holomorphic bundles,”
+    Math. Res. Lett. 6 (1999), Theorem 1, p. 44, doi:10.4310/MRL.1999.v6.n1.a4.
+    Substantial AI assistance is disclosed in formalization.yaml.
   authors: ["Andreas Thom"]
   responsible_maintainers: ["Andreas Thom"]
   license: Apache-2.0
@@ -22,102 +15,25 @@ sources:
   - title: "Bergman's amalgamation problem over the circle"
     authors: ["Andreas Thom"]
     id: "arXiv:2609.27820v2"
-    url: "https://arxiv.org/abs/2609.27820v2"
-    type: paper
-    location: "Propositions C and A, Theorem B and Sections 2–5"
     relationship: adapts
-    author_endorsement: participated
-    note: >-
-      The paper proves the results unconditionally by invoking the published
-      Catlin–D’Angelo theorem. The Lean statement exposes that literature input
-      as a hypothesis. Lemma 4.1 uses a direct weight-one argument in Lean.
+    location: "Propositions C and A, Theorem B"
   - title: "An isometric imbedding theorem for holomorphic bundles"
     authors: ["D. W. Catlin", "J. P. D'Angelo"]
     id: "https://doi.org/10.4310/MRL.1999.v6.n1.a4"
-    url: "https://doi.org/10.4310/MRL.1999.v6.n1.a4"
-    type: paper
-    location: "Math. Res. Lett. 6 (1999), 43–60, Theorem 1, p. 44"
     relationship: other
-    note: >-
-      External literature result assumed in the Grassmannian specialization of
-      Theorem 2.1 of arXiv:2609.27820v2, with trivial auxiliary bundle.
-      The proof of this analytic implication is outside the certificate.
-related_formalizations:
-  - id: "https://github.com/andreasthom/lean/tree/d6ac5f742d6dbf78c0bc187a6c9f2bec5af87fd5/2609.27820-bergman-amalgamation"
-    relationship: supersedes
-    note: >-
-      This revision includes Proposition C in the compared statement and
-      follows the paper's curvature and Schur character arguments.
-  - id: "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8"
-    relationship: builds-on
-    note: >-
-      Plücker and Fubini–Study results, Schur basis, Weyl modules, unitary
-      restriction, orthogonality and Lie group structure on unitary groups.
-  - id: "https://github.com/google-deepmind/formal-papers/tree/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823"
-    relationship: builds-on
-    note: "PaperLib supplies Fourier positivity for continuous class functions."
-  - id: "https://github.com/vltanh/lean4-banach-probability/tree/99a20ee58aba461c66f253ea2a3f56765106b03d"
-    relationship: adapts
-    note: >-
-      Nine Apache-2.0 Lean files from BanachProbability provide the complex
-      Schatten estimates. The changes for Lean 4.37.x are documented in README.md.
+    note: "Theorem 1 is assumed on Gr(m, 2m)."
 classification:
   arxiv: ["math.GR"]
   msc2020: ["22C05", "22E46", "32L05"]
 status:
-  scope: >-
-    Conditional joint form of Propositions C and A and Theorem B.
-    The sole placeholder is the comparison target in Challenge.lean.
-    Solution.lean proves the entire conditional statement.
+  scope: "Bergman.conditional_amalgamation in Solution.lean"
   sorry_count: 0
-  sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
-  main_results:
-    - declaration: Bergman.conditional_amalgamation
-      file: Solution.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: 2609.27820-bergman-amalgamation/comparator.json
-      literature_dependencies:
-        - statement: >-
-            For every positive m, assume CatlinDAngelo.Grassmannian.eventualHermitianSquares m.
-            A Hermitian product of diagonal forms in maximal minors on Gr(m,2m)
-            satisfying the stated frame transformation law, positive diagonal,
-            strict Cauchy–Schwarz on distinct planes and positive curvature
-            has finite Hermitian square decompositions on the graph chart
-            for every sufficiently high power.
-          source: "Catlin and D’Angelo (1999), Theorem 1, p. 44, doi:10.4310/MRL.1999.v6.n1.a4, as used in arXiv:2609.27820v2, Theorem 2.1"
 automation:
   methods:
     - method: agent
       models: ["GPT-6"]
       framework: "OpenAI Codex"
-      tool_setup: >-
-        The agent used the paper, Lean, Mathlib, TauCeti, PaperLib,
-        BanachProbability and Lean proof dependency checks.
-      prompting_notes: >-
-        Andreas Thom directed the translation of the paper, the integration
-        of library results and the direct proof of the weight-one step.
-  notes: >-
-    Substantial AI assistance was used to write, revise and test the Lean
-    code and prepare the registry material.
-fidelity:
-  divergences: >-
-    The proof assumes the stated specialization of Catlin–D’Angelo.
-    Schur positivity uses the alternant identity after multiplication by the
-    Vandermonde determinant. For Lemma 4.1, duals, tensor products and Peter–Weyl
-    give weight one directly. The argument for general compact groups uses
-    Bergman's reduction through unitary groups and Israel's torus argument.
+  notes: "Substantial assistance with Lean proofs, testing and documentation."
 review:
   status: unchecked
-  notes: >-
-    The solution was built locally and its axiom dependencies checked.
-    No independent human or expert review of the Lean translation is claimed.
-alignment:
-  namespace: Bergman
-  statements:
-    - source: "arXiv:2609.27820v2, Propositions C and A and Theorem B"
-      lean: Bergman.conditional_amalgamation
-      module: Solution
-      status: conditional
-      note: "The cited Catlin–D’Angelo specialization is the sole external hypothesis."
