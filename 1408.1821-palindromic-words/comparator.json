@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalindromicWidth.simple",
+    "PalindromicWidth.commutator",
+    "PalindromicWidth.justInfinite",
+    "PalindromicWidth.finiteSimple",
+    "PalindromicWidth.alternating",
+    "PalindromicWidth.unbounded",
+    "PalindromicWidth.generatingSet",
+    "PalindromicWidth.alternatingUpper",
+    "PalindromicWidth.rankBound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

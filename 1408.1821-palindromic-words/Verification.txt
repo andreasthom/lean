@@ -1,0 +1,34 @@
+Local verification with ./verify.sh and the pinned OddOrder checkout
+
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Build completed successfully (3337 jobs).
+'PalindromicWidth.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.justInfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.finiteSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.generatingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.alternatingUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalindromicWidth.rankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PalindromicWidth.simple reaches all 8 required declarations.
+PalindromicWidth.commutator reaches all 4 required declarations.
+PalindromicWidth.justInfinite reaches all 6 required declarations.
+PalindromicWidth.finiteSimple reaches all 8 required declarations.
+PalindromicWidth.alternating reaches all 5 required declarations.
+PalindromicWidth.unbounded reaches all 2 required declarations.
+PalindromicWidth.generatingSet reaches all 4 required declarations.
+PalindromicWidth.alternatingUpper reaches all 5 required declarations.
+PalindromicWidth.rankBound reaches all 5 required declarations.
+Axiom check passed for 50 declarations.
+Challenge built with nine intentional comparison placeholders.
+Verified 9 Git revisions and the Mathlib toolchain.
+Matching Lean output for 10 definitions and 9 theorem types.
+yawara/odd-order ba8ec35982ceecbd31ca987cbe0cee30477f4883 · OddOrder/FeitThompson.lean
+theorem feitThompson {G : Type*} [Group G] [Finite G]
+    (hodd : Odd (Nat.card G)) :
+    Group.IsSolvable G
+MATCH. Same type up to bound variable names and universe renaming. Binder modes agree.
+
+Standalone file from scripts/bundle.py checked with --trust=0 -DwarningAsError=true.
+The same dependency and axiom checks passed.

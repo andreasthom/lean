@@ -1,0 +1,66 @@
+version: "v0.4"
+project:
+  name: "Palindromic words in simple groups"
+  description: >-
+    This formalization of Fink and Thom (arXiv:1408.1821v2) proves that adjoining
+    at most one generator gives palindromic width one in nonabelian simple groups
+    and finite width in just-infinite groups. Some generating sets of Aₙ have
+    width at least n/4 for every n ≥ 5. Corollary 5 assumes Muranov, Theorem 5
+    (arXiv:math/0608688). The first assertion of Theorem 7 assumes Feit–Thompson
+    (1963, p. 775). Theorem 8 assumes Liebeck–Shalev, Theorem 1.1 (2001),
+    and a uniform class-size bound for a supplied rank. The latter is proved
+    for Aₙ. OpenAI Codex provided substantial AI assistance.
+  authors: ["Andreas Thom"]
+  responsible_maintainers: ["Andreas Thom"]
+  license: Apache-2.0
+sources:
+  - title: "Palindromic words in simple groups"
+    authors: ["Elisabeth Fink", "Andreas Thom"]
+    id: "arXiv:1408.1821v2"
+    relationship: adapts
+    location: "Sections 2–3, Remark 1 through Theorem 8"
+  - title: "Finitely generated infinite simple groups of infinite commutator width"
+    authors: ["Alexey Muranov"]
+    id: "arXiv:math/0608688"
+    relationship: other
+    note: "Theorem 5, p. 3, existence consequence assumed for Corollary 5."
+  - title: "Solvability of groups of odd order"
+    authors: ["Walter Feit", "John G. Thompson"]
+    id: "https://msp.org/pjm/1963/13-3/pjm-v13-n3-p.pdf"
+    relationship: other
+    note: "Main theorem, p. 775, assumed for the first part of Theorem 7."
+  - title: "OddOrder.feitThompson"
+    authors: ["Yawara Ishida"]
+    id: "https://github.com/yawara/odd-order/blob/ba8ec35982ceecbd31ca987cbe0cee30477f4883/OddOrder/FeitThompson.lean#L583-L585"
+    relationship: other
+    note: "Signature comparison only. The proof is external."
+  - title: "Diameters of finite simple groups: sharp bounds and applications"
+    authors: ["Martin W. Liebeck", "Aner Shalev"]
+    id: "https://doi.org/10.2307/3062101"
+    relationship: other
+    note: "Theorem 1.1, conjugacy class case assumed for Theorem 8."
+  - title: "On the lattice of normal subgroups in ultraproducts of compact simple groups"
+    authors: ["Abel Stolz", "Andreas Thom"]
+    id: "arXiv:1207.0977"
+    relationship: background
+    location: "Proposition 3.8 and Lemma 3.11"
+  - title: "Writing Finite Simple Groups of Lie Type as Products of Subset Conjugates"
+    authors: ["Daniele Dona"]
+    id: "https://doi.org/10.1007/s00493-025-00155-1"
+    relationship: background
+    location: "Proposition 3.1, numerical hypotheses in class_bound_of_field_estimates"
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E32", "20F69"]
+status:
+  scope: "Nine theorems in Solution.lean. External inputs are explicit parameters."
+  sorry_count: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+  notes: "Substantial assistance with Lean proofs, statement alignment, testing and documentation."
+review:
+  status: unchecked
