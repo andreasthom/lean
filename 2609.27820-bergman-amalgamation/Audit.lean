@@ -1,4 +1,40 @@
-import Bergman
+module
+
+-- Inspect proof bodies for the dependency audit, including the scalar Fourier formula.
+import all Bergman
+import all Bergman.Amalgamation
+import all Bergman.Axes
+import all Bergman.Bounds
+import all Bergman.Characters
+import all Bergman.Circle
+import all Bergman.Construction
+import all Bergman.Curvature
+import all Bergman.Decomposition
+import all Bergman.DirectSum
+import all Bergman.Embedding
+import all Bergman.Exterior
+import all Bergman.Faithful
+import all Bergman.Forms
+import all Bergman.Fourier
+import all Bergman.FrameBounds
+import all Bergman.Frames
+import all Bergman.Kernel
+import all Bergman.Linearity
+import all Bergman.Minors
+import all Bergman.Models
+import all Bergman.PeterWeyl
+import all Bergman.Plucker
+import all Bergman.Polar
+import all Bergman.PropositionC
+import all Bergman.Pullback
+import all Bergman.Reduction
+import all Bergman.Rigidity
+import all Bergman.Schatten
+import all Bergman.Schur
+import all Bergman.Setup
+import all Bergman.Spectral
+import all Bergman.Weights
+import all PaperLib.RepresentationTheory.Compact.BochnerGodement.Pontryagin
 import Lean.Util.CollectAxioms
 
 /- Check the proof of Theorem B by itself. In particular, returning

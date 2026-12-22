@@ -21,7 +21,7 @@ blocks = []
 for path in deps + [project / "CatlinDAngelo/Grassmannian.lean"] + src + [project / "Bergman.lean", project / "Audit.lean"]:
     body = []
     for line in path.read_text().splitlines():
-        if line == "module":
+        if line == "module" or (path.name == "Audit.lean" and line.startswith("import all ")):
             continue
         match = re.fullmatch(r"(?:public )?import (\S+)", line)
         if match:

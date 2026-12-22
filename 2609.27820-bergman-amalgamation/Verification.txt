@@ -66,6 +66,6 @@ Bergman.conditional_amalgamation.{u, v}
   (cd : ∀ (m : ℕ), 0 < m → CatlinDAngelo.Grassmannian.eventualHermitianSquares m) :
   (∀ (m : ℕ), 0 < m → Bergman.PropositionC m) ∧ Bergman.PropositionA ∧ Bergman.TheoremB
 Bergman.conditional_amalgamation   [propext, Classical.choice, Quot.sound]
-⚠ [6287/6289] Built Challenge (892ms)
+⚠ [6287/6289] Replayed Challenge
 warning: Challenge.lean:225:8: declaration uses `sorry`
 Build completed successfully (6289 jobs).
