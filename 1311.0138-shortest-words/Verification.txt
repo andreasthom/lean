@@ -1,0 +1,20 @@
+Local verification of arXiv:1311.0138v1
+Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+TauCeti 8da081f38942c3b2b4930ac863f772106d6ef9d8
+
+Run ./verify.sh in this directory.
+Solution and Challenge built. Only the seven Challenge targets contain placeholders.
+The 10 dependency revisions matched lake-manifest.json.
+Audit.lean checked 86 declarations and all listed proof paths.
+#print axioms for the seven targets returned propext, Classical.choice and Quot.sound.
+The 21 shared definitions passed Lean equality checks by reflexivity.
+Lean accepted all seven solution terms at the independent statement types.
+The textual comparison normalizes names of auxiliary proofs generated for numerals.
+The equality checks use the original Lean terms.
+
+The proof of shortest_words uses the construction and both growth recursions,
+the bounds on cancellation for Nielsen tuples and the two cyclic orders.
+nilpotent_growth uses residual p-finiteness and a strict descent argument.
+rate_lower assumes LinearDepthBound. almost_law assumes SmallWord k.
+The remaining targets have no literature hypotheses.
+The correspondence with the paper is documented in README.md.

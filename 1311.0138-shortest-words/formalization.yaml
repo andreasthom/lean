@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "On the length of the shortest non-trivial element in the derived and the lower central series"
+  description: >-
+    This formalization follows Elkasapy and Thom (arXiv:1311.0138v1),
+    published in [J. Group Theory 18 (2015), no. 5, 793–804](https://doi.org/10.1515/jgth-2015-0007).
+    In the rank-two free group, the shortest nonidentity word in the nth lower
+    central subgroup has length O(n^ν), where μ = (3 + √17)/2 and ν = log μ / log(1 + √2).
+    At derived step n the minimum lies between 3^n and 2μ^n.
+    Lean proves both limits, the factor-three girth inequality for normal
+    subgroups and the nilpotent residual growth bound with exponent 1/ν.
+    Only the additional lower comparison in §2 assumes Malestein–Putman,
+    Theorem 1.2. The almost-law estimate for SU(k) in Theorem 5.2 assumes
+    one small word from Thom, Convergent sequences in discrete groups,
+    Corollary 3.3 at ε = 1/3. OpenAI Codex provided substantial AI assistance.
+  authors: ["Andreas Thom"]
+  responsible_maintainers: ["Andreas Thom"]
+  license: Apache-2.0
+sources:
+  - title: "On the length of the shortest non-trivial element in the derived and the lower central series"
+    authors: ["Abdelrhman Elkasapy", "Andreas Thom"]
+    id: "arXiv:1311.0138v1"
+    relationship: formalizes
+    location: "Sections 2–5, including Theorems 2.2, 4.1, 5.1 and 5.2"
+  - title: "On the length of the shortest non-trivial element in the derived and the lower central series"
+    authors: ["Abdelrhman Elkasapy", "Andreas Thom"]
+    id: "https://doi.org/10.1515/jgth-2015-0007"
+    relationship: other
+    note: "Published in J. Group Theory 18 (2015), no. 5, 793–804. The formalized version is arXiv:1311.0138v1."
+  - title: "On the self-intersections of curves deep in the lower central series of a surface group"
+    authors: ["Justin Malestein", "Andrew Putman"]
+    id: "arXiv:0901.2561"
+    relationship: other
+    note: "Theorem 1.2 in rank two is the explicit hypothesis of rate_lower."
+  - title: "Convergent sequences in discrete groups"
+    authors: ["Andreas Thom"]
+    id: "https://doi.org/10.4153/CMB-2011-155-3"
+    relationship: other
+    note: "Corollary 3.3 for one word restricted to SU(k) at tolerance 1/3 is assumed in almost_law. Lemma 2.1 is derived from Mathlib."
+  - title: "Combinatorial group theory"
+    authors: ["Roger C. Lyndon", "Paul E. Schupp"]
+    id: "Springer, 1977, Ergebnisse der Mathematik und ihrer Grenzgebiete 89"
+    relationship: background
+    location: "Chapter I, Section 2, Nielsen reduction"
+  - title: "Approximating a group by its solvable quotients"
+    authors: ["Khalid Bou-Rabee"]
+    id: "New York J. Math. 17 (2011), 699–712"
+    relationship: background
+    location: "Theorem 3, proof of Claim 1, p. 705"
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/FreeGroup/Nielsen/Reduction.lean#L583"
+    relationship: builds-on
+    note: "The Tau Ceti contributors. Imports finite Nielsen reduction and cancellation bounds. See README for the other imported theorems."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Analysis/Subadditive.lean#L158"
+    relationship: builds-on
+    note: "Sébastien Gouëzel, Mathlib. Imports Subadditive.tendsto_lim for the derived series."
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E05", "20F14", "20F18"]
+status:
+  scope: "Sections 2–5. Two auxiliary literature hypotheses are explicit and independent. See README for conventions and the empty middle block in Theorem 4.1."
+  sorry_count: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+  notes: "Substantial assistance with the Lean statements, proofs, verification and documentation."
+review:
+  status: unchecked

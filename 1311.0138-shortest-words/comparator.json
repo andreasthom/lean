@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShortestWords.shortest_words",
+    "ShortestWords.rate_lower",
+    "ShortestWords.nilpotent_growth",
+    "ShortestWords.almost_law",
+    "ShortestWords.normal_girth",
+    "ShortestWords.residual_attained",
+    "ShortestWords.maximum_error"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
