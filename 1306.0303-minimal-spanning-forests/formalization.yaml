@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "The expected degree of minimal spanning forests"
+  description: >-
+    Andreas Thom, arXiv:1306.0303v1, published in
+    [Combinatorica 36 (2016), no. 5, 591–600](https://doi.org/10.1007/s00493-014-3160-x).
+    Lean proves 1/(4λ) − 1/4 ≤ δ ≤ d for the free minimal spanning forest
+    and constructs a relative factor of i.i.d. containing the prescribed lines
+    with degree at least twice the cost of the edge action.
+    Corollary 2 uses Kesten’s spectral criterion (1959, note added in proof, p. 353)
+    to obtain unbounded degree over generating multisets.
+    For Lemma 5 we translate actual sampled edges as in its proof and prove
+    width ≤ 2n and degree ≥ nτ(X). The connectivity rule and exact equalities
+    in the preprint are not claimed. For finitely generated groups containing
+    an element of infinite order, unitarizability implies fixed price one
+    assuming the cost floor and Bernoulli maximality (Abért–Weiss, Corollary 2
+    and the sentence following it) and the uniform forest bound
+    (Epstein–Monod, Theorem 1.3). The percolation discussion and Remark 7
+    are outside the certificate. OpenAI Codex provided substantial AI assistance.
+  authors: ["Andreas Thom"]
+  responsible_maintainers: ["Andreas Thom"]
+  license: Apache-2.0
+sources:
+  - title: "The expected degree of minimal spanning forests"
+    authors: ["Andreas Thom"]
+    id: "arXiv:1306.0303v1"
+    relationship: adapts
+    location: "Sections 1 and 2, Theorem 1 through Corollary 6, with corrected Lemma 5"
+  - title: "The expected degree of minimal spanning forests"
+    authors: ["Andreas Thom"]
+    id: "https://doi.org/10.1007/s00493-014-3160-x"
+    relationship: other
+    note: "Published in Combinatorica 36 (2016), no. 5, 591–600. The statements here follow the arXiv version."
+  - title: "Symmetric random walks on groups"
+    authors: ["Harry Kesten"]
+    id: "https://sites.math.northwestern.edu/~auffing/papers/KRW.pdf"
+    relationship: other
+    note: "Note added in proof, p. 353. Nonamenable direction assumed for Corollary 2."
+  - title: "Full Banach mean values on countable groups"
+    authors: ["Harry Kesten"]
+    id: "https://doi.org/10.7146/math.scand.a-10568"
+    relationship: background
+    location: "Math. Scand. 7 (1959), 146–156"
+  - title: "Bernoulli actions are weakly contained in any free action"
+    authors: ["Miklós Abért", "Benjamin Weiss"]
+    id: "arXiv:1103.1063"
+    relationship: other
+    note: "Corollary 2 and the following sentence on p. 2. Maximality for the edge action and the lower bound one are separate inputs."
+  - title: "Non-unitarisable representations and random forests"
+    authors: ["Inessa Epstein", "Nicolas Monod"]
+    id: "arXiv:0811.3422"
+    relationship: other
+    note: "Theorem 1.3, the finite-width inequality for invariant random forests on the given group."
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/GroupTheory/FreeGroup/ConjugateBasis.lean#L110"
+    relationship: builds-on
+    note: "The Tau Ceti contributors. Imports FreeGroup.injective_lift_conj_zpow_iff_of_ne in the proof of corrected Lemma 5."
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Probability/ProductMeasure.lean#L439"
+    relationship: builds-on
+    note: "Etienne Marion, Mathlib. Imports MeasureTheory.Measure.eq_infinitePi to verify resampling."
+classification:
+  arxiv: ["math.PR", "math.GR"]
+  msc2020: ["60K35", "20F65", "37A20"]
+status:
+  scope: "Seven targets for Sections 1–2. Theorem 3 uses finite label tests. Remark 4 concerns the edge actions used here. Lemma 5 uses translated edges and inequalities. The unnumbered applications after Corollary 2 and Remark 7 are excluded."
+  sorry_count: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+  notes: "Substantial assistance with the formal statements, proofs, comparison with the preprint and verification."
+review:
+  status: unchecked

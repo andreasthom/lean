@@ -1,0 +1,12 @@
+Local verification of arXiv:1306.0303v1, Sections 1–2
+Lean 4.37.0, Mathlib b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+TauCeti 8da081f38942c3b2b4930ac863f772106d6ef9d8
+
+Run ./verify.sh in this directory.
+Solution and Challenge built. Only the seven Challenge targets have placeholders.
+All ten package revisions matched lake-manifest.json.
+Audit.lean checked 62 declarations and the required proof paths.
+#print axioms for each solution target returned propext, Classical.choice and Quot.sound.
+Lean printed identical interfaces for 38 declarations and seven theorem types.
+The README describes the explicit hypotheses, scope and changes to the mathematics.
+This local check does not claim independent review of the interpretation of the paper.

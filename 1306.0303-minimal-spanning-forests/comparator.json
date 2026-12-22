@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpanningForest.free_forest_law",
+    "SpanningForest.expected_degree",
+    "SpanningForest.generating_multisets",
+    "SpanningForest.relative_spanning_forest",
+    "SpanningForest.edge_cost_criterion",
+    "SpanningForest.conjugate_forests",
+    "SpanningForest.failure_of_unitarizability"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
