@@ -1,0 +1,82 @@
+version: "v0.4"
+project:
+  name: "An example of a non-sofic hyperbolic group"
+  description: >-
+    Sandhu and Thom (arXiv:2610.24836v1) construct a finite locally CAT(−1)
+    triangle complex with torsion-free, word-hyperbolic, non-sofic fundamental group.
+    Lean proves the girth bound for D(5,q) directly over any field and verifies the permutation
+    obstruction. Theorem A assumes the geometric inputs of §4, including the
+    cellular presentation, link and covering results, and Bridson–Haefliger
+    I.3.7, I.7.13, I.8.19, II.1.4, II.2.8, II.4.1, II.5.2, II.5.6 and III.H.
+    Corollary B adds Kapovich–Wise 3.4 and Elek–Szabó 1(a).
+    The cubulation consequence uses Agol 1.1, Haglund–Wise 4.4 and the
+    residual finiteness case of Elek–Szabó 2. OpenAI Codex provided substantial AI assistance.
+  authors: ["Andreas Thom"]
+  responsible_maintainers: ["Andreas Thom"]
+  license: Apache-2.0
+sources:
+  - title: "An example of a non-sofic hyperbolic group"
+    authors: ["Harjas Sandhu", "Andreas Thom"]
+    id: "arXiv:2610.24836v1"
+    relationship: formalizes
+    location: "Theorem A, Corollary B and §§2–5"
+    note: "The paper credits an AI-generated construction obtained by Harjas Sandhu, work by Andreas Thom on the proof and GPT Astra drafting assistance."
+  - title: "A torsion-free hyperbolic group that is not residually finite"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/main/preprints/a-torsion-free-hyperbolic-group-that-is-not-residually-finite-September-23-2026/paper.pdf"
+    relationship: background
+    location: "Family 252, §§2.3–2.5"
+  - title: "A new series of dense graphs of high girth"
+    authors: ["F. Lazebnik", "V. A. Ustimenko", "A. J. Woldar"]
+    id: "Bull. Amer. Math. Soc. 32 (1995), 73–79"
+    relationship: independently-proves
+    note: "The k=5 girth lower bound of Proposition 2.1(iii), proved over every field."
+  - title: "On graphs and algebraic graphs that do not contain cycles of length 4"
+    authors: ["Noga Alon", "H. Tracy Hall", "Christian Knauer", "Rom Pinchasi", "Raphael Yuster"]
+    id: "https://math.haifa.ac.il/raphy/papers/c4rank.pdf"
+    relationship: background
+    location: "Theorem 6, Gram trace formula, preprint p. 9"
+  - title: "Metric Spaces of Non-Positive Curvature"
+    authors: ["Martin R. Bridson", "André Haefliger"]
+    id: "https://doi.org/10.1007/978-3-662-12494-9"
+    relationship: other
+    note: "Geometric inputs to Proposition 4.2 and Lemma 4.3. The exact specialization, including the cellular and covering-space identifications, is in TriangleGeometry.lean."
+  - title: "The equivalence of some residual properties of word-hyperbolic groups"
+    authors: ["Ilya Kapovich", "Daniel T. Wise"]
+    id: "J. Algebra 223 (2000), 562–583"
+    relationship: other
+    note: "Theorem 3.4, torsion-free case for the class of sofic groups."
+  - title: "On sofic groups"
+    authors: ["Gábor Elek", "Endre Szabó"]
+    id: "arXiv:math/0305352"
+    relationship: other
+    note: "Theorem 1(a) for separating products and the residual finiteness consequence in the proof of Theorem 2."
+  - title: "The virtual Haken conjecture"
+    authors: ["Ian Agol"]
+    id: "arXiv:1204.2810"
+    relationship: other
+    note: "Theorem 1.1 combined with Haglund–Wise for residual finiteness."
+  - title: "Special cube complexes"
+    authors: ["Frédéric Haglund", "Daniel T. Wise"]
+    id: "Geom. Funct. Anal. 17 (2008), 1551–1620"
+    relationship: other
+    note: "Theorem 4.4 combined with Agol for residual finiteness."
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/GroupTheory/Hyperbolic/MatrixRank.lean"
+    relationship: builds-on
+    note: "Selected Apache-2.0 results on minors, ranks, block matrices and grid interpolation ported to Lean 4.37.1."
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20F67", "20E26", "20F65", "05C38", "15A03"]
+status:
+  scope: "Theorem A, Corollary B, the cubulation consequence and the girth bound. External hypotheses are explicit theorem parameters."
+  sorry_count: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+  notes: "Substantial assistance with Lean statements, proofs, the direct girth argument, verification and documentation."
+review:
+  status: unchecked

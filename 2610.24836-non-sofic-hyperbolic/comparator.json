@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NonSofic.theoremA",
+    "NonSofic.corollaryB",
+    "NonSofic.no_cubulation",
+    "NonSofic.Girth.ten"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
